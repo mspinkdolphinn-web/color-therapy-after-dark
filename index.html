@@ -128,11 +128,12 @@ function coloredSVG(a){
  let i=-1;const p=pal(a);
  return svg(a).replace(/fill="#ffffff" data-p="1"/g,()=>{i++;return 'fill="'+p[i===0?0:1+(i*7+Math.floor(i/4))%(p.length-1)]+'" data-p="1"'});
 }
+art.sort((a,b)=>Number(a.adult)-Number(b.adult));
 const originalRender=render;
 render=function(){originalRender();const list=art.filter(a=>(filter==='All'||(filter==='Free'?a.free:filter==='My Art'?read('numbered:'+a.id,[]).length>0:a.cat===filter)));[...$('grid').querySelectorAll('.tile')].forEach((b,i)=>{const a=list[i];if(!a||(a.adult&&!age))return;const v=b.querySelector('svg');if(v)v.outerHTML=coloredSVG(a);const saved=read('numbered:'+a.id,[]);if(saved.length)b.querySelector('small').textContent=a.cat+' · In progress';});};
 let ns=null,selected=0,job=0,nh=[],nf=[];
 const W=720,H=880;
-function loadSvg(s){return new Promise((resolve,reject)=>{let im=new Image(),url=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));im.onload=()=>{URL.revokeObjectURL(url);resolve(im)};im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Art could not load'))};im.src=url;});}
+function loadSvg(s){return new Promise((resolve,reject)=>{let im=new Image(),url=URL.createObjectURL(new Blob([s.replace('<svg ','<svg width="720" height="880" ')],{type:'image/svg+xml'}));im.onload=()=>{URL.revokeObjectURL(url);resolve(im)};im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Art could not load'))};im.src=url;});}
 function bitmap(im){let c=document.createElement('canvas');c.width=W;c.height=H;let x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,H);return x.getImageData(0,0,W,H)}
 function regionMap(base,ref,p){
  const n=W*H, ids=new Int32Array(n), queue=new Int32Array(n), regions=[];ids.fill(-1);
