@@ -383,7 +383,79 @@ for(const [x,y,c] of [[100,184,9],[786,220,21],[108,610,12],[784,600,19],[190,11
 for(const [x,y,c] of [[62,280,19],[840,300,11],[74,1070,18],[824,1060,16],[445,1130,9]])sparkle(a,x,y,31,c);
 return a}
 
-const cartoonBuilders={'bow-puppy':puppy,'cupcake-party':sweets,'gloss-party':makeup,'ocean-postcard':beachScene,'cozy-reading':readingScene,'space-adventure':spaceScene,'retro-music':musicScene};
+
+const afterGardenPalette=['#182c39','#28546a','#51889a','#a0d9d7','#f6ecc0','#e6ab55','#c67a40','#795245','#254d46','#387b58','#63ab62','#a7d27f','#dcebb0','#492b66','#754d98','#ae83c8','#e9b4e5','#bf476f','#e9789d','#f6b8ae','#f1c673','#ffefda','#62424b','#a56d78','#dd8f68','#f5d9a2','#6379b2','#a3b7e7','#203d34','#94c0b2','#d8f2df','#7e355d'];
+for(const [id,title,description] of [
+ ['cannabis-secret-garden','Cannabis Secret Garden','Moonlit botanical courtyard, serrated cannabis leaves, jewel-like lanterns and winding garden path.'],
+ ['magic-mushroom-forest','Magic Mushroom Forest','Surreal woodland of oversized mushrooms, patterned caps, fireflies and violet skies.']
+])defs[id]={title,category:'420 After Dark',description,difficulty:'Medium',access:'adult',palette:afterGardenPalette,minPieces:50,minColors:15};
+function nightSky(a,forest=false){
+ add(a,'M0 0H900V1200H0Z',forest?13:0,65,65);
+ add(a,'M0 0H900V250Q690 190 450 270Q210 350 0 260Z',forest?14:1,60,100);
+ add(a,'M0 260Q210 350 450 270Q690 190 900 250V490Q690 430 450 510Q220 555 0 480Z',forest?15:2,430,390);
+ add(a,circle(450,190,117),forest?16:3,450,190);
+ add(a,circle(450,190,91),4,450,190);
+ add(a,'M450 99A91 91 0 0 0 450 281Q390 235 390 190Q390 145 450 99Z',20,379,190);
+ for(const [x,y,z,c] of [[78,91,22,4],[235,118,18,21],[705,100,25,20],[811,260,31,4],[99,343,24,16],[622,320,15,4],[291,305,13,21],[790,405,19,3],[120,224,12,20],[558,56,12,21]])sparkle(a,x,y,z,c);
+ add(a,'M0 530Q150 390 310 500Q450 390 580 500Q760 375 900 530V1200H0Z',forest?26:8,88,580);
+ add(a,'M0 680Q205 505 405 640Q650 495 900 645V1200H0Z',forest?14:9,760,675);
+ add(a,'M0 825Q220 650 450 790Q710 660 900 810V1200H0Z',forest?23:28,40,1000);
+}
+function serratedFan(a,x,y,z,rot=0){
+ const root=transform(x,y,rot,z);
+ add(a,'M-8 78Q-3 40 -4 -4L5 -4Q8 38 8 78Z',9,0,50,root,12);
+ const angles=[-76,-49,-25,0,25,49,76],lengths=[75,119,157,181,157,119,75],widths=[14,20,23,25,23,20,14];
+ for(let i=0;i<angles.length;i++){
+  const L=lengths[i],w=widths[i],t=root+' rotate('+angles[i]+')';
+  let left='M0 0',right='M0 0';
+  for(let j=1;j<=7;j++){let f=j/8,edge=w*Math.sin(Math.PI*f);left+='L'+(-edge*.66).toFixed(1)+' '+(-L*(f-.045)).toFixed(1)+'L'+(-edge).toFixed(1)+' '+(-L*f).toFixed(1);right+='L'+(edge*.66).toFixed(1)+' '+(-L*(f-.045)).toFixed(1)+'L'+edge.toFixed(1)+' '+(-L*f).toFixed(1)}
+  add(a,left+'L0 '+(-L)+'Z',[9,10,11][i%3],-w*.38,-L*.53,t,10);
+  add(a,right+'L0 '+(-L)+'Z',[10,11,12][i%3],w*.38,-L*.53,t,10);
+ }
+}
+function gardenLantern(a,x,y,z){const t=transform(x,y,0,z);
+ add(a,'M-8 -114H8V-61H-8Z',6,0,-85,t);
+ add(a,'M-65 -49L0 -89 65 -49Z',5,0,-62,t);
+ add(a,'M-58 -49H58L45 75H-45Z',6,0,12,t);
+ add(a,'M-42 -35H42L32 59H-32Z',20,0,16,t);
+ add(a,'M-42 -35H-13L-10 59H-32Z',4,-26,14,t);
+ add(a,'M13 -35H42L32 59H10Z',21,26,14,t);
+ add(a,'M-46 75H46L29 88H-29Z',5,0,81,t);
+ add(a,circle(0,99,8),5,0,99,t);
+}
+function cannabisGarden(){let a=[];nightSky(a);
+ // The stone courtyard arch frames the moon, with colorable masonry.
+ add(a,'M91 775V350A359 359 0 0 1 809 350V775H740V350A290 290 0 0 0 160 350V775Z',7,123,500);
+ for(let i=0;i<12;i++){let q=i*Math.PI/12,z=(i+1)*Math.PI/12,A=at(450,350,q-Math.PI/2,359),B=at(450,350,z-Math.PI/2,359),C=at(450,350,z-Math.PI/2,290),D=at(450,350,q-Math.PI/2,290);add(a,'M'+fmt(A)+'A359 359 0 0 1 '+fmt(B)+'L'+fmt(C)+'A290 290 0 0 0 '+fmt(D)+'Z',[6,7,23,24][i%4],0,0)}
+ for(const x of [91,740])for(let i=0;i<5;i++)easyRect(a,x+3,355+i*82,63,77,6,[6,7,23,24,7][i]);
+ add(a,'M404 618Q505 623 531 681Q523 732 449 772Q365 835 475 910Q575 962 668 1200H209Q280 1010 370 932Q430 878 366 823Q292 755 413 688Q470 659 404 618Z',25,420,1090);
+ for(const [x,y,rx,ry,c] of [[473,696,45,12,6],[411,761,59,14,7],[409,837,64,15,24],[472,919,83,20,6],[413,1003,105,23,7],[452,1100,140,28,24]]){add(a,ellipse(x,y,rx,ry),c,x,y);add(a,ellipse(x,y-4,rx*.85,ry*.57),25,x,y-4)}
+ gardenLantern(a,230,392,.92);gardenLantern(a,670,392,.92);
+ for(const [x,y,z,rot] of [[112,708,.87,-12],[204,800,.96,23],[317,695,.67,15],[770,720,.97,15],[674,830,1.02,-20],[584,728,.63,-15],[110,1055,1.12,-10],[268,1150,1.1,20],[786,1090,1.13,15],[640,1182,1.0,-19]])serratedFan(a,x,y,z,rot);
+ for(const [x,y,r] of [[70,842,36],[306,1015,35],[809,875,35],[560,1120,31],[75,1170,28],[820,1170,27]])daisy(a,x,y,r,[18,16,20]);
+ for(const [x,y,r,c] of [[340,445,23,20],[560,525,22,3],[276,560,18,21],[635,591,16,4],[190,900,19,20],[716,948,18,16]])sparkle(a,x,y,r,c);
+ return a}
+function giantMushroom(a,x,y,z,rot,cols){const t=transform(x,y,rot,z);
+ add(a,'M-45 -40Q-20 45 -70 142Q-58 171 0 171Q58 171 70 142Q20 45 45 -40Z',cols[0],0,95,t);
+ add(a,'M-45 -40Q-20 45 -70 142Q-65 153 -43 159Q-4 56 -14 -40Z',cols[1],-29,72,t);
+ add(a,'M-170 -38Q0 -104 170 -38Q151 9 0 12Q-151 9 -170 -38Z',cols[2],0,-15,t);
+ for(let i=0;i<7;i++){let q=-138+i*46;add(a,'M'+q+' -31Q'+(q*.62)+' -4 '+(q*.3)+' 4L'+(q*.3+8)+' 4Q'+(q*.62+10)+' -5 '+(q+9)+' -31Z',cols[1],q*.6,-12,t)}
+ add(a,'M-177 -43Q-163 -118 -85 -181Q-22 -229 0 -227Q32 -228 88 -181Q165 -117 177 -43Q102 -18 0 -33Q-97 -17 -177 -43Z',cols[3],0,-120,t);
+ add(a,'M-164 -68Q-105 -36 0 -52Q105 -36 164 -68L177 -43Q102 -18 0 -33Q-97 -17 -177 -43Z',cols[4],0,-44,t);
+ for(const [px,py,rx,ry,c] of [[-76,-135,31,24,cols[5]],[44,-158,34,30,cols[5]],[101,-99,22,18,cols[0]],[-112,-86,23,18,cols[0]],[0,-92,20,18,cols[5]],[2,-193,16,14,cols[0]]]){add(a,ellipse(px,py,rx,ry),c,px,py,t);add(a,ellipse(px-5,py-5,rx*.36,ry*.32),21,px-5,py-5,t)}
+}
+function mushroomForest(){let a=[];nightSky(a,true);
+ // Curving tree silhouettes and a luminous stream.
+ for(const [x,c] of [[0,22],[900,13]]){let t=transform(x,0,x?0:0);let m=x?-1:1;t+=' scale('+m+' 1)';add(a,'M0 0H122Q89 172 151 319Q203 380 297 398L270 430Q166 399 115 348Q105 584 212 744L0 822Z',c,50,400,t);add(a,'M0 0H55Q36 208 91 345Q74 630 144 759L0 790Z',7,25,500,t)}
+ add(a,'M428 510Q572 581 483 667Q388 752 497 812Q648 894 652 1200H233Q301 1058 380 959Q425 890 354 829Q290 742 397 671Q481 605 428 510Z',26,459,1090);
+ add(a,'M451 568Q518 611 439 675Q351 748 432 815Q565 908 568 1200H379Q423 1050 462 973Q500 885 399 815Q341 751 425 687Q505 618 451 568Z',3,465,1100);
+ for(const [x,y,rx,ry] of [[461,714,26,6],[437,843,45,9],[483,957,69,12],[490,1111,72,16]])add(a,ellipse(x,y,rx,ry),30,x,y);
+ for(const [x,y,z,rot,cols] of [[210,580,.70,-15,[25,24,22,14,13,16]],[687,570,.72,18,[21,23,22,26,14,27]],[285,812,.89,-8,[25,24,22,17,31,19]],[663,821,1.02,10,[21,25,22,14,13,16]],[150,1035,.90,-17,[25,24,22,18,17,19]],[775,1095,.85,17,[21,24,22,10,9,12]],[324,1089,.55,-10,[25,24,22,20,6,4]]])giantMushroom(a,x,y,z,rot,cols);
+ for(const [x,y,r,c] of [[330,391,23,20],[560,370,20,21],[450,482,19,4],[130,407,16,3],[792,411,21,16],[422,894,17,21],[585,1081,27,4],[100,1153,23,16],[704,970,20,3]])sparkle(a,x,y,r,c);
+ for(const [x,y,r] of [[72,886,29],[823,930,25],[192,1170,27],[655,1155,29]])daisy(a,x,y,r,[16,18,20]);
+ return a}
+
+const cartoonBuilders={'bow-puppy':puppy,'cupcake-party':sweets,'gloss-party':makeup,'ocean-postcard':beachScene,'cozy-reading':readingScene,'space-adventure':spaceScene,'retro-music':musicScene,'cannabis-secret-garden':cannabisGarden,'magic-mushroom-forest':mushroomForest};
 
 const escape=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const cache={};
