@@ -113,9 +113,159 @@ function butterfly(){
  ring(a,450,1066,24,49,12,[19,20,21,22,28,29],.2);add(a,circle(450,1066,24),33,450,1066,'',12);
  return a;
 }
+
+const cartoonPalette=['#fff4e7','#f7d7b9','#dda475','#ad704d','#75432f','#402d35','#fffdf7','#f8c9da','#ee8ab5','#cf508b','#a9326b','#bfa4e5','#8e6bc5','#69509e','#d4f1e9','#8bd3c1','#43a89b','#317d76','#fff0a8','#ffd16e','#e7a34b','#e85b65','#ad324b','#cce7ff','#81b7e8','#5476ae','#f4e8f8','#f2b7a1','#a6c67d','#6b9b63','#f8e2f1','#d1a7bd'];
+for(const [id,title,category,description] of [
+ ['bow-puppy','Bow & Biscuit','Cute & Cuddly','A sweet floppy-eared cartoon puppy with a bow, toys and a cozy cushion.'],
+ ['cupcake-party','Sweet Little Cupcakes','Food & Sweet Treats','A cheerful tiered cupcake display with candy, cherries and frosting.'],
+ ['gloss-party','Gloss & Glam','Pretty Little Things','A playful cartoon vanity collection of lip gloss, perfume, bows and makeup.']
+])defs[id]={title,category,description,difficulty:'Easy',access:'premium',palette:cartoonPalette,minPieces:35,minColors:12};
+function cartoonBase(a,wall,floor){add(a,'M0 0H900V1200H0Z',wall,60,60);add(a,'M0 850Q450 810 900 850V1200H0Z',floor,50,1100);add(a,'M0 850Q450 810 900 850V873Q450 838 0 873Z',6,70,858); }
+function heart(a,x,y,size,c,shine=6){const t=transform(x,y,0,size/100);add(a,'M0 37 C-17 24 -65 -7 -61 -39 C-58 -70 -21 -75 0 -47 C21 -75 58 -70 61 -39 C65 -7 17 24 0 37Z',c,0,-13,t,19);add(a,'M-42 -44 Q-33 -58 -22 -48 Q-37 -43 -38 -30 Q-48 -30 -42 -44Z',shine,-36,-43,t,8)}
+function sparkle(a,x,y,r,c){const t=transform(x,y,0,r/30);add(a,'M0 -30Q4 -4 24 0Q4 4 0 30Q-4 4 -24 0Q-4 -4 0 -30Z',c,0,0,t,12)}
+function bow(a,x,y,z,cols=[8,9,7,10]){const t=transform(x,y,0,z);
+ add(a,'M-12 8Q-45 29 -74 73L-36 65 -20 93Q-9 43 0 17Z',cols[1],-40,55,t);
+ add(a,'M12 8Q45 29 74 73L36 65 20 93Q9 43 0 17Z',cols[0],40,55,t);
+ add(a,'M-9 -2Q-65 -68 -101 -38Q-125 0 -95 34Q-62 49 -9 11Z',cols[0],-75,-8,t,17);
+ add(a,'M-9 0Q-42 -27 -76 -20Q-54 1 -10 12Z',cols[1],-48,-8,t);
+ add(a,'M9 -2Q65 -68 101 -38Q125 0 95 34Q62 49 9 11Z',cols[0],75,-8,t,17);
+ add(a,'M9 0Q42 -27 76 -20Q54 1 10 12Z',cols[1],48,-8,t);
+ add(a,ellipse(0,3,24,28),cols[2],0,3,t,16);
+ add(a,'M-15 -12Q0 -23 15 -12L9 -3Q0 -10 -9 -3Z',cols[3],0,-13,t,8);
+}
+function daisy(a,x,y,r,cols){for(let i=0;i<5;i++){let ang=i*72,p=at(x,y,ang*Math.PI/180,r*.52);add(a,ellipse(0,0,r*.28,r*.48),cols[i%2],0,0,transform(...p,ang),Math.min(16,r*.25))}add(a,circle(x,y,r*.31),cols[2],x,y,'',Math.min(17,r*.3))}
+function bone(a,x,y,z){let t=transform(x,y,-16,z);add(a,'M-64 -15C-104 -48 -111 -4 -90 9C-112 35 -67 53 -52 21H52C67 53 112 35 90 9C111 -4 104 -48 64 -15Z',1,0,2,t,17);add(a,'M-55 8H55L52 21H-52Z',2,0,15,t,10)}
+function puppy(){let a=[];cartoonBase(a,23,7);
+ // An arched window, with broad color areas and a cheerful garden outside.
+ add(a,'M70 435V238A166 166 0 0 1 402 238V435Z',6,84,400);
+ add(a,'M93 411V238A143 143 0 0 1 379 238V411Z',24,132,244);
+ add(a,circle(158,217,44),18,158,217,'',18);
+ add(a,'M93 344Q149 281 216 342Q305 275 379 331V411H93Z',28,128,381);
+ add(a,'M93 383Q168 346 237 389Q303 345 379 380V411H93Z',29,315,398);
+ add(a,'M228 96H244V411H228Z',6,236,158);add(a,'M93 275H379V290H93Z',6,190,282);
+ add(a,'M55 425H417V453H55Z',1,100,439);
+ // soft cushion, tail and body
+ add(a,ellipse(453,1034,354,118),12,173,1050);add(a,ellipse(453,1004,354,118),11,180,1005);add(a,ellipse(453,1001,293,84),26,210,997);
+ add(a,'M651 780Q765 807 774 730Q779 665 817 702Q879 762 807 850Q741 909 651 868Z',3,790,778);
+ add(a,'M671 799Q760 828 793 766Q805 739 818 755Q821 824 763 853Q719 867 671 848Z',2,758,840);
+ add(a,'M322 668Q264 787 277 905Q286 1004 450 1002Q615 1004 624 905Q637 787 578 668Z',2,450,833);
+ add(a,'M382 722Q450 682 518 722Q576 788 552 887Q517 945 450 948Q383 945 348 887Q324 788 382 722Z',0,450,835);
+ add(a,'M323 818Q268 844 266 929Q261 987 337 985Q400 985 398 941L385 839Z',1,325,900);
+ add(a,'M577 818Q632 844 634 929Q639 987 563 985Q500 985 502 941L515 839Z',1,575,900);
+ for(const x of [305,342,379,521,558,595])add(a,ellipse(x,963,10,15),3,x,963,'',10);
+ // floppy ears behind face
+ add(a,'M273 365Q177 316 121 421Q81 528 153 668Q197 734 259 661Q290 570 303 433Z',3,169,518);
+ add(a,'M261 405Q193 365 162 450Q134 538 181 629Q205 658 228 627Q256 536 261 405Z',4,191,515);
+ add(a,'M627 365Q723 316 779 421Q819 528 747 668Q703 734 641 661Q610 570 597 433Z',3,731,518);
+ add(a,'M639 405Q707 365 738 450Q766 538 719 629Q695 658 672 627Q644 536 639 405Z',4,709,515);
+ // face, blaze, muzzle, expressive eyes
+ add(a,'M450 284C318 275 229 354 230 490C196 587 263 707 450 726C637 707 704 587 670 490C671 354 582 275 450 284Z',2,445,345);
+ add(a,'M450 296Q407 338 413 410Q435 463 408 516Q353 554 356 615Q450 680 544 615Q547 554 492 516Q465 463 487 410Q493 338 450 296Z',1,450,423);
+ add(a,ellipse(450,612,157,88),0,450,665);
+ add(a,ellipse(340,485,57,76),6,330,456);add(a,ellipse(560,485,57,76),6,550,456);
+ for(const x of [340,560]){add(a,ellipse(x,491,39,58),4,x,516);add(a,ellipse(x+4,489,27,42),5,x+8,507);add(a,circle(x-8,471,13),6,x-8,471);add(a,circle(x+13,508,6),6,x+13,508)}
+ add(a,'M285 397Q330 366 376 405Q330 388 288 413Z',3,330,394);add(a,'M524 405Q570 366 615 397L612 413Q570 388 524 405Z',3,570,394);
+ add(a,ellipse(295,575,32,18),27,295,575);add(a,ellipse(605,575,32,18),27,605,575);
+ add(a,'M402 576Q450 555 498 576Q501 609 450 631Q399 609 402 576Z',5,450,596);add(a,ellipse(437,579,19,7),6,437,579);
+ add(a,'M450 630Q425 651 397 641Q420 682 450 670Q480 682 503 641Q475 651 450 630Z',4,450,655);
+ add(a,'M430 660Q450 649 470 660V682Q450 706 430 682Z',8,450,676);
+ bow(a,450,303,1.15,[9,10,7,6]);bow(a,450,741,.76,[16,17,14,6]);
+ add(a,circle(450,804,25),19,450,804,'',16);add(a,circle(450,804,13),18,450,804,'',12);
+ // toy ball, bone and flowers
+ add(a,circle(745,1040,75),16,745,1040);add(a,'M695 983Q764 1012 795 1095Q821 1076 820 1040Q786 973 745 966Z',15,782,1021);
+ add(a,'M688 1074Q727 1006 788 982Q808 993 814 1009Q749 1021 707 1095Z',14,740,1051);
+ bone(a,155,1085,.9);
+ daisy(a,105,688,46,[6,30,19]);daisy(a,790,450,46,[7,8,18]);daisy(a,103,770,35,[14,15,18]);
+ for(const q of [[500,122,32,18],[680,165,37,8],[797,250,30,11],[550,205,22,19],[100,555,26,18],[815,595,28,18],[289,1100,24,6],[590,1111,24,6]])sparkle(a,...q);
+ heart(a,610,117,48,8);heart(a,790,146,35,9);
+ return a;}
+function cupcake(a,x,y,z,icing,wrapper,cherry){const t=transform(x,y,0,z);
+ add(a,'M-105 4H105L79 146Q0 164 -79 146Z',wrapper[0],0,125,t,18);
+ for(let i=0;i<7;i++){let xx=-83+i*27;add(a,'M'+xx+' 15 L'+(xx+16)+' 15 L'+(xx*.77+12)+' 141 L'+(xx*.77)+' 141Z',wrapper[i%2+1],xx*.88+7,78,t,13)}
+ add(a,'M-109 13Q-136 -7 -115 -37Q-110 -55 -78 -57Q-100 -98 -49 -117Q-57 -148 -7 -168Q45 -159 59 -122Q104 -111 99 -67Q135 -53 132 -22Q133 6 106 13Q81 26 52 11Q21 29 -6 13Q-38 29 -66 13Q-91 28 -109 13Z',icing[0],0,-44,t,20);
+ add(a,'M-107 -40Q-52 -65 0 -41Q56 -66 111 -44Q124 -35 129 -23Q70 -47 14 -17Q-49 -47 -119 -18Z',icing[1],0,-34,t,13);
+ add(a,'M-72 -80Q-41 -95 1 -82Q44 -100 84 -82L98 -67Q48 -82 3 -64Q-38 -84 -78 -65Z',icing[1],0,-79,t,12);
+ add(a,'M-43 -127Q-9 -146 24 -135Q48 -127 59 -122Q28 -125 -1 -113Q-22 -123 -49 -117Z',icing[2],0,-130,t,12);
+ add(a,circle(0,-174,28),cherry[0],0,-171,t,18);add(a,ellipse(-8,-185,8,6),6,-8,-185,t,8);
+ add(a,'M0 -197Q-5 -229 33 -237L37 -229Q10 -224 8 -198Z',29,17,-222,t,9);
+ for(let i=0;i<6;i++){const p=[[-83,-12],[-39,-51],[38,-25],[76,-49],[-24,-105],[30,-101]][i];add(a,ellipse(p[0],p[1],9,5),[18,21,11,16,19,6][i],p[0],p[1],t,8)}
+}
+function sweets(){let a=[];cartoonBase(a,14,1);
+ add(a,'M85 100H815V744H85Z',6,101,121);add(a,'M107 122H793V723H107Z',30,124,142);
+ for(let i=0;i<8;i++){let x=107+i*86;add(a,'M'+x+' 122H'+(x+40)+'V723H'+x+'Z',7,x+20,210);}
+ add(a,'M91 723H809V750H91Z',3,143,737);
+ // Two shelves, and cake stand.
+ add(a,'M70 483H830V511H70Z',17,150,497);add(a,'M70 511H830V535H70Z',16,150,523);
+ add(a,'M65 823H835V854H65Z',17,130,837);
+ add(a,'M65 854H835V878H65Z',16,130,866);
+ cupcake(a,230,365,.82,[7,8,6],[11,12,26],[21,22]);
+ cupcake(a,450,365,.82,[18,19,6],[8,9,7],[21,22]);
+ cupcake(a,670,365,.82,[15,16,6],[19,20,18],[21,22]);
+ cupcake(a,255,695,.83,[11,12,26],[7,8,30],[21,22]);
+ cupcake(a,645,695,.83,[0,27,6],[24,25,23],[21,22]);
+ cupcake(a,450,693,.95,[8,9,7],[16,17,14],[21,22]);
+ add(a,ellipse(450,1104,296,47),13,450,1112);
+ add(a,'M415 975H485Q480 1053 536 1084H364Q420 1053 415 975Z',12,450,1042);
+ add(a,ellipse(450,981,306,51),11,450,995);add(a,ellipse(450,958,306,41),26,450,958);
+ // front sweet decorations
+ for(const [x,y,c] of [[175,947,21],[240,942,8],[660,943,9],[725,948,21]]){heart(a,x,y,35,c);add(a,'M'+(x-3)+' '+(y+11)+'H'+(x+3)+'V'+(y+47)+'H'+(x-3)+'Z',6,x,y+31,'',9)}
+ for(let i=0;i<6;i++){let x=100+i*140;add(a,circle(x,1149,23),[8,19,16,11,21,24][i],x,1149,'',16);add(a,ellipse(x-5,1142,7,4),6,x-5,1142,'',8)}
+ bow(a,450,130,.9,[9,10,7,6]);
+ for(const q of [[130,160,21,18],[760,170,24,18],[177,570,19,6],[720,570,19,6],[90,940,25,18],[809,945,25,18]])sparkle(a,...q);
+ return a;}
+function gloss(a,x,y,z,cols){const t=transform(x,y,0,z);
+ add(a,'M-36 -70H36L43 125Q43 154 0 154Q-43 154 -43 125Z',cols[0],0,93,t,16);
+ add(a,'M-25 -56H-10L-13 125Q-13 133 -25 129Z',cols[1],-18,50,t,11);
+ add(a,'M-39 -130Q0 -141 39 -130V-60H-39Z',cols[2],0,-93,t,16);
+ add(a,'M-39 -73H39V-59H-39Z',19,0,-66,t,10);
+ add(a,'M-33 -123H-22V-79H-33Z',18,-27,-99,t,9);
+ add(a,ellipse(0,36,25,38),cols[3],0,36,t,17);
+ add(a,'M-12 35Q-5 22 0 32Q5 22 12 35Q7 45 0 47Q-7 45 -12 35Z',9,0,38,t,10);
+}
+function perfume(a,x,y,z){const t=transform(x,y,0,z);
+ add(a,'M-105 -42Q-132 -15 -132 99Q-132 139 -92 148H92Q132 139 132 99Q132 -15 105 -42L43 -71H-43Z',11,89,98,t,18);
+ add(a,'M-103 -24Q-114 14 -112 95Q-111 122 -83 129H83Q111 122 112 95Q114 14 103 -24L42 -49H-42Z',26,80,108,t,18);
+ add(a,'M-106 59Q-48 44 0 66Q48 44 106 59V95Q106 116 83 119H-83Q-106 116 -106 95Z',8,65,98,t,16);
+ add(a,'M-93 -5L-81 -9V43L-93 49Z',6,-86,20,t,10);
+ add(a,'M-43 -86H43V-50H-43Z',19,0,-68,t,14);
+ add(a,'M-54 -136Q0 -160 54 -136L45 -86H-45Z',20,0,-113,t,16);
+ add(a,'M-39 -129H-23V-95H-39Z',18,-31,-113,t,10);
+ add(a,ellipse(0,45,53,50),0,0,45,t,18);add(a,ellipse(0,45,39,37),7,0,45,t,16);heart(a,x,y+45*z,37*z,9);
+}
+function makeup(){let a=[];cartoonBase(a,26,7);
+ // curved vanity mirror and frame
+ add(a,'M205 646V326A245 245 0 0 1 695 326V646Z',20,229,600);
+ add(a,'M229 623V326A221 221 0 0 1 671 326V623Z',18,251,585);
+ add(a,'M248 607V326A202 202 0 0 1 652 326V607Z',23,450,335);
+ add(a,'M248 482L619 161Q644 199 650 244L248 587Z',6,400,400);
+ add(a,'M281 607L652 286V335L334 607Z',24,511,473);
+ for(let i=0;i<11;i++){let p=at(450,325,(-90+i*18)*Math.PI/180,235);add(a,circle(...p,11),6,...p,'',10)}
+ bow(a,450,100,1,[8,9,7,10]);
+ // Vanity tabletop and drawers.
+ add(a,'M0 810H900V854H0Z',20,70,832);add(a,'M0 854H900V1200H0Z',30,50,1170);
+ for(let i=0;i<3;i++){let x=28+i*291;add(a,'M'+x+' 884H'+(x+262)+'V1022H'+x+'Z',7,x+131,925);add(a,'M'+x+' 1046H'+(x+262)+'V1184H'+x+'Z',8,x+131,1090);add(a,ellipse(x+131,963,44,13),19,x+131,963,'',13);add(a,ellipse(x+131,1124,44,13),19,x+131,1124,'',13)}
+ perfume(a,450,650,1.22);
+ gloss(a,165,643,1.05,[9,7,4,0]);gloss(a,267,670,.86,[11,26,12,6]);gloss(a,720,658,1,[21,27,5,0]);
+ // Compact powder and lipstick
+ add(a,ellipse(590,772,91,37),20,590,786);
+ add(a,ellipse(590,757,91,37),19,590,757);
+ add(a,ellipse(590,755,69,26),27,590,755);
+ add(a,'M760 760H842V816H760Z',5,801,790);
+ add(a,'M754 742H848V767H754Z',19,801,754);
+ add(a,'M772 675Q772 645 828 619V742H772Z',22,800,696);
+ add(a,'M772 675Q772 645 828 619Q831 645 772 685Z',21,801,656);
+ // Decorative tray, butterflies of light, flowers and hearts.
+ add(a,ellipse(105,780,78,22),12,105,780);
+ add(a,'M60 740H150L139 780H71Z',15,105,755);
+ for(const [x,y,r] of [[60,703,28],[104,682,33],[149,708,28]])daisy(a,x,y,r,[7,8,19]);
+ for(const q of [[110,180,30,19],[764,195,32,19],[115,358,24,11],[785,380,30,19],[95,515,24,19],[805,505,24,19]])sparkle(a,...q);
+ heart(a,109,268,42,9);heart(a,791,274,42,8);heart(a,700,470,30,11);
+ return a;}
+const cartoonBuilders={'bow-puppy':puppy,'cupcake-party':sweets,'gloss-party':makeup};
+
 const escape=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const cache={};
-function get(id){if(!defs[id])return null;if(cache[id])return cache[id];const regions=(id==='garden'?garden:butterfly)();const used=[...new Set(regions.map(r=>r.c))].sort((a,b)=>a-b);const palette=used.map(i=>defs[id].palette[i]);const mapped=regions.map((r,i)=>({...r,c:used.indexOf(r.c),id:i}));return cache[id]={...defs[id],id,width:W,height:H,palette,regions:mapped}}
+function get(id){if(!defs[id])return null;if(cache[id])return cache[id];const regions=(cartoonBuilders[id]||(id==='garden'?garden:butterfly))();const used=[...new Set(regions.map(r=>r.c))].sort((a,b)=>a-b);const palette=used.map(i=>defs[id].palette[i]);const mapped=regions.map((r,i)=>({...r,c:used.indexOf(r.c),id:i}));return cache[id]={...defs[id],id,width:W,height:H,palette,regions:mapped}}
 function svg(id,{colored=true,done=null,selected=-1,labels=false}={}){
  const d=get(id);if(!d)return '';
  let paths=d.regions.map(r=>'<g'+(r.t?' transform="'+escape(r.t)+'"':'')+'><path data-piece="'+r.id+'" d="'+r.d+'" fill="'+(colored||done?.[r.id]?d.palette[r.c]:r.c===selected?'#f0d9e8':'#fff')+'" stroke="'+(colored||done?.[r.id]?'#39283d':'#aaa1aa')+'" stroke-width="'+(colored?1.25:.8)+'" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'+(labels&&!done?.[r.id]?'<text class="number" x="'+r.x+'" y="'+r.y+'" font-size="'+r.s+'" pointer-events="none" text-anchor="middle" dominant-baseline="central" fill="#685768">'+(r.c+1)+'</text>':'')+'</g>').join('');
