@@ -455,7 +455,115 @@ function mushroomForest(){let a=[];nightSky(a,true);
  for(const [x,y,r] of [[72,886,29],[823,930,25],[192,1170,27],[655,1155,29]])daisy(a,x,y,r,[16,18,20]);
  return a}
 
-const cartoonBuilders={'bow-puppy':puppy,'cupcake-party':sweets,'gloss-party':makeup,'ocean-postcard':beachScene,'cozy-reading':readingScene,'space-adventure':spaceScene,'retro-music':musicScene,'cannabis-secret-garden':cannabisGarden,'magic-mushroom-forest':mushroomForest};
+
+const vintageVIP=[
+['felix-groovy-lounge','Felix’s Groovy Lounge','An early silent-film black cat in a cobalt and lime retro lounge, with a cocktail and curling smoke.', ['#17233f','#2444a0','#366ee0','#9be338','#c9f18a','#f48b28','#ffd46a','#f9edce','#161b24','#454850','#eeeee1','#106b71','#36a99c','#7e3982','#bd6c38','#f6ae65','#a93337','#e0bfa5','#7450ae','#ffffff']],
+['cheshire-neon-night','Cheshire Cat’s Wonderland','A mischievous literary Cheshire Cat with teal and orange stripes, a moonlit branch and curling neon mist.', ['#121a37','#25245d','#49408a','#246c8b','#13b9cb','#87ebdd','#ff8d2b','#edb244','#ffeec6','#b45e2b','#653b49','#35263a','#b1d976','#425a46','#243f38','#d4b1ec','#fce0b3','#a3a9e6','#ef5d59','#fffaf0']],
+['oswald-edible-bakery','Oswald’s Groovy Bakery','A vintage black-and-white rabbit behind a turquoise and cherry-red adult-themed bakery counter.', ['#e9dfc8','#1b777d','#55c5c2','#d4f5df','#b63339','#f0684e','#f8cc63','#fff2c8','#26252b','#56535b','#fffdf4','#996744','#c78c59','#f3bf87','#7d9340','#c4d886','#356f64','#a4c5dc','#d0a66a','#704344']]
+];
+for(const [id,title,description,palette] of vintageVIP)defs[id]={title,description,category:'420 After Dark',access:'adult',difficulty:'Medium',palette,minPieces:40,minColors:13};
+function vipDot(a,x,y,r,c){add(a,circle(x,y,r),c,x,y)}
+function vipSmoke(a,x,y,z,c1,c2){const t=transform(x,y,0,z);add(a,'M-14 105C-59 73 -69 23 -20 -15C30 -54 22 -86 -12 -105C55 -96 72 -35 26 3C-12 33 -30 54 4 84Q20 96 36 91Q10 116 -14 105Z',c1,-8,0,t);add(a,'M-14 105C-59 73 -69 23 -20 -15Q-40 44 -4 72Q8 88 36 91Q10 116 -14 105Z',c2,-23,63,t)}
+function vipDrink(a,x,y,z,liquid){const t=transform(x,y,0,z);add(a,'M-85 -98H85L12 3V76H58V88H-58V76H-12V3Z',7,0,78,t);add(a,'M-66 -77H66L0 6Z',liquid,0,-51,t);add(a,'M-72 -89H72V-77H-72Z',10,0,-84,t);add(a,'M17 -95L55 -147L62 -142L24 -90Z',6,44,-123,t);add(a,circle(60,-143,15),3,60,-143,t);add(a,circle(60,-143,6),16,60,-143,t)}
+function felixLounge(){let a=[];
+add(a,'M0 0H900V1200H0Z',0,70,70);
+for(let i=0;i<7;i++){let x=i*150-70;add(a,'M'+x+' 0H'+(x+90)+'L'+(x+320)+' 780H'+(x+230)+'Z',i%2?1:11,x+150,300)}
+add(a,circle(450,355,290),5,450,75);add(a,circle(450,355,260),3,450,100);add(a,circle(450,355,220),1,450,150);add(a,circle(450,355,188),2,450,170);
+for(const [x,y,c] of [[100,130,6],[790,120,4],[100,420,5],[790,430,12],[280,60,10],[610,60,6]])sparkle(a,x,y,30,c);
+add(a,'M0 876H900V1200H0Z',8,50,1150);
+for(let i=0;i<8;i++){let x=i*125-25;add(a,'M'+x+' 880H'+(x+63)+'L'+(x+220)+' 1200H'+(x+85)+'Z',1,x+60,1100)}
+add(a,ellipse(450,1080,370,70),13,450,1100);add(a,ellipse(450,1070,310,45),18,450,1070);
+easyRect(a,100,615,700,355,95,11);easyRect(a,137,635,626,211,65,12);
+for(let i=0;i<5;i++){let x=202+i*123;vipDot(a,x,702,13,4)}
+easyRect(a,121,799,659,148,50,1);easyRect(a,85,756,152,220,55,2);easyRect(a,666,756,152,220,55,2);
+easyRect(a,165,949,55,73,8,14);easyRect(a,678,949,55,73,8,14);
+ // The original silent-era cat silhouette, rounded black body, pointed ears and white muzzle.
+add(a,'M610 796C730 786 739 623 682 574Q653 549 652 580Q714 673 593 730Z',8,689,676);
+add(a,'M340 540Q260 626 302 780Q317 858 437 869Q573 875 618 778Q648 679 550 542Z',8,450,720);
+add(a,ellipse(464,714,96,120),9,465,737);
+add(a,'M354 757Q264 761 230 858Q230 901 287 907L431 895Q462 864 423 820Z',8,340,850);
+add(a,'M538 762Q626 775 677 864Q677 908 622 909L478 891Q449 860 488 816Z',8,567,850);
+add(a,'M270 882Q320 850 374 877Q386 907 340 916H271Q245 904 270 882Z',9,320,895);
+add(a,'M522 879Q577 851 635 884Q656 913 615 916H544Q502 909 522 879Z',9,579,897);
+add(a,'M331 569Q275 594 229 696Q215 730 247 740Q282 748 307 701L375 624Z',8,280,653);
+add(a,'M550 573Q628 579 654 660Q681 702 650 713Q621 721 598 674L526 627Z',8,612,633);
+add(a,'M233 698Q220 714 233 737Q251 752 271 730L282 707Z',9,249,721);
+add(a,'M642 666Q677 663 686 687Q678 714 648 711L627 688Z',9,658,690);
+add(a,'M292 323L303 181L396 252Q450 232 504 252L597 181L612 324Q662 379 636 463Q613 552 450 565Q287 552 264 463Q238 379 292 323Z',8,277,419);
+add(a,'M310 230L323 312L373 270Z',9,333,273);add(a,'M590 230L577 312L527 270Z',9,567,273);
+add(a,'M329 355Q350 312 392 334Q424 347 450 394Q476 347 508 334Q550 312 571 355Q600 396 568 457Q539 505 450 521Q361 505 332 457Q300 396 329 355Z',7,450,474);
+for(const x of [386,514]){add(a,ellipse(x,390,38,57),10,x,372);add(a,ellipse(x+7,403,20,38),8,x+7,403);vipDot(a,x+1,384,8,19)}
+add(a,ellipse(450,446,29,17),8,450,446);
+add(a,'M378 469Q450 506 522 469Q509 519 450 526Q391 519 378 469Z',8,450,506);
+add(a,'M391 477Q450 500 509 477Q499 495 450 500Q401 495 391 477Z',10,450,488);
+add(a,'M424 516Q450 502 476 516Q452 532 424 516Z',16,450,516);
+ // A side table, glass and ornamental smoke curl, no instructional material.
+add(a,ellipse(733,793,120,34),14,733,807);add(a,ellipse(733,779,120,34),15,733,779);
+easyRect(a,719,809,28,182,9,14);add(a,ellipse(733,992,86,19),14,733,992);
+vipDrink(a,734,689,.7,5);vipSmoke(a,763,477,.82,4,12);
+for(const [x,y,c] of [[95,1050,5],[810,1054,6],[70,610,3],[840,610,6]])sparkle(a,x,y,25,c);
+return a}
+function cheshireNight(){let a=[];
+add(a,'M0 0H900V1200H0Z',0,55,60);add(a,'M0 0H900V400Q600 285 450 375Q200 460 0 350Z',1,140,110);add(a,'M0 350Q200 460 450 375Q600 285 900 400V670H0Z',2,200,510);
+add(a,circle(450,235,170),3,450,70);add(a,circle(450,235,132),4,450,235);add(a,'M450 103A132 132 0 0 0 450 367Q359 270 450 103Z',5,380,232);
+for(const [x,y,c] of [[110,140,7],[770,180,5],[160,345,17],[715,365,6],[300,55,8],[620,75,5],[45,500,6],[850,550,8]])sparkle(a,x,y,25,c);
+for(const [x,m] of [[0,1],[900,-1]]){let t='translate('+x+' 0) scale('+m+' 1)';add(a,'M0 0H104Q65 160 131 285Q180 350 250 360L246 389Q151 375 100 319Q65 567 180 789L0 923Z',14,37,550,t);add(a,'M0 0H49Q37 197 77 311Q40 578 133 825L0 897Z',13,22,480,t)}
+add(a,'M0 916Q229 815 390 890Q650 800 900 920V1200H0Z',14,100,1100);
+add(a,'M0 1020Q230 925 455 1045Q670 925 900 1020V1200H0Z',13,640,1160);
+add(a,'M28 861Q270 807 492 849Q714 900 883 740L900 803Q740 1004 490 930Q233 868 28 927Z',9,410,893);
+add(a,'M28 861Q270 807 492 849Q714 900 883 740L890 768Q712 936 490 882Q230 840 28 896Z',7,380,868);
+ // Curling tail, long reclining body, striped fur; literary cat rather than the Disney design.
+add(a,'M626 798Q823 747 819 585Q816 480 721 484Q653 495 672 563Q690 597 718 568Q699 527 739 529Q798 571 734 664Q704 709 606 728Z',3,784,626);
+for(const [d,c] of [['M727 701Q748 681 759 660L804 668Q798 690 780 712Z',6],['M763 618Q773 597 771 576L815 566Q822 592 816 618Z',7],['M680 508Q701 485 731 484L741 530Q714 520 706 540Z',5]])add(a,d,c,0,0);
+add(a,'M290 650Q392 568 570 615Q684 647 695 755Q687 856 567 873L295 867Q220 831 233 749Z',3,475,770);
+for(const [d,c] of [['M367 623Q406 605 437 609Q399 677 432 736Q389 727 365 696Q352 666 367 623Z',4],['M476 610Q508 611 538 618Q494 694 539 760Q491 746 469 704Z',6],['M569 625Q612 636 633 664Q593 730 637 787Q595 779 577 740Z',5],['M655 694Q685 726 690 759Q654 778 625 761Q643 730 655 694Z',7]])add(a,d,c,0,0);
+add(a,'M285 728Q390 787 437 851Q445 881 403 891L228 883Q177 858 223 819Z',4,305,855);
+add(a,'M480 774Q584 779 624 842Q641 879 592 890L444 890Q415 873 442 841Z',3,534,856);
+for(let i=0;i<3;i++){vipDot(a,251+i*36,871,11,8);vipDot(a,480+i*38,877,11,8)}
+add(a,'M208 514L184 351Q273 372 324 428Q401 403 477 435Q538 370 614 353L591 523Q641 585 604 673Q551 754 403 752Q255 752 199 669Q162 591 208 514Z',3,207,597);
+add(a,'M207 390L225 496L290 444Z',6,236,447);add(a,'M592 390L575 497L509 444Z',7,564,447);
+for(const [d,c] of [['M294 435Q320 425 345 424L321 505Q290 490 294 435Z',6],['M389 421Q419 419 448 429L420 500Q392 489 389 421Z',4],['M489 445Q516 424 544 413L509 503Q481 493 489 445Z',5],['M189 551Q218 528 247 551L220 597Q191 583 189 551Z',6],['M610 551Q580 528 552 551L579 597Q608 583 610 551Z',7]])add(a,d,c,0,0);
+add(a,'M239 598Q279 558 342 595Q399 564 456 595Q519 558 559 598Q576 677 496 710Q399 744 302 710Q222 677 239 598Z',8,399,693);
+for(const x of [305,494]){add(a,'M'+(x-67)+' 530Q'+x+' 479 '+(x+67)+' 530Q'+x+' 596 '+(x-67)+' 530Z',7,x,533);add(a,ellipse(x,533,24,35),12,x,533);add(a,ellipse(x,533,9,31),11,x,533);vipDot(a,x-8,519,7,19)}
+add(a,'M369 581Q399 565 429 581L399 606Z',10,399,585);
+add(a,'M266 620Q399 676 532 620Q508 712 399 721Q290 712 266 620Z',11,399,693);
+add(a,'M280 632Q399 676 518 632Q509 659 489 669Q399 697 309 669Q290 659 280 632Z',19,399,657);
+for(let i=0;i<8;i++){let x=313+i*25;add(a,'M'+x+' 655l6 1v22l-6 -1Z',8,x+3,666)}
+for(const [x,y,z,c1,c2] of [[125,740,1.3,4,5],[777,391,1.05,6,7],[725,940,1.05,15,4],[165,1030,.8,4,17]])vipSmoke(a,x,y,z,c1,c2);
+for(const [x,y,r,c] of [[80,1110,21,6],[840,1080,25,4],[560,1085,28,7],[260,1050,19,5],[330,350,16,8]])sparkle(a,x,y,r,c);
+return a}
+function oswaldBakery(){let a=[];
+add(a,'M0 0H900V1200H0Z',0,60,80);
+for(let i=0;i<9;i++)easyRect(a,i*100,0,50,760,0,i%2?3:17);
+easyRect(a,95,100,710,365,30,1);easyRect(a,117,120,666,327,20,2);
+for(let j=0;j<3;j++){let x=140+j*218;easyRect(a,x,140,190,270,15,3);for(let i=0;i<3;i++){let y=205+i*82;easyRect(a,x+8,y,174,12,3,11)}}
+for(const [x,y,c] of [[185,186,5],[283,186,6],[404,186,14],[500,186,5],[620,186,6],[721,186,12],[190,267,15],[285,267,12],[410,267,5],[510,267,6],[625,267,14],[725,267,5]]){easyRect(a,x-27,y-21,54,46,9,c);easyRect(a,x-30,y-27,60,12,4,8);easyRect(a,x-17,y-4,34,18,3,10)}
+ // Early long-eared rubber-hose rabbit, without modern gloves or branding.
+add(a,'M340 450Q263 338 274 167Q282 105 324 114Q380 132 393 292L399 432Z',8,325,245);add(a,'M352 412Q303 297 309 186Q330 165 344 216L374 415Z',9,335,270);
+add(a,'M475 438Q464 266 527 139Q555 90 585 118Q628 166 565 318L533 453Z',8,553,245);add(a,'M503 416Q503 270 555 168Q584 148 577 206L527 419Z',9,547,280);
+add(a,'M312 548Q265 627 317 780H590Q637 627 586 548Z',8,453,700);
+add(a,'M335 628Q450 685 567 628L583 776H319Z',4,450,730);easyRect(a,320,663,262,30,6,5);
+for(const x of [393,510])vipDot(a,x,678,13,6);
+add(a,'M306 564Q233 595 181 701L215 735Q278 663 340 647Z',8,260,645);
+add(a,'M586 564Q665 584 717 691L682 729Q625 661 557 643Z',8,647,645);
+add(a,'M181 701Q155 719 175 745Q207 761 230 732L215 708Z',8,196,732);
+add(a,'M717 691Q751 707 732 736Q708 755 682 729L686 710Z',8,716,721);
+add(a,'M302 426Q328 359 450 367Q572 359 598 426Q658 510 598 586Q549 648 450 648Q351 648 302 586Q242 510 302 426Z',8,290,518);
+add(a,'M320 468Q349 402 396 427Q426 438 450 480Q474 438 504 427Q551 402 580 468Q624 526 573 579Q526 624 450 625Q374 624 327 579Q276 526 320 468Z',10,450,595);
+for(const x of [388,512]){add(a,ellipse(x,488,32,48),10,x,470);add(a,ellipse(x+6,499,19,31),8,x+6,499);vipDot(a,x,488,5,10)}
+add(a,ellipse(450,541,24,15),8,450,541);
+add(a,'M381 561Q450 594 519 561Q506 612 450 615Q394 612 381 561Z',8,450,600);
+add(a,'M396 570Q450 590 504 570Q489 587 450 588Q411 587 396 570Z',10,450,580);
+ // Counter display, decorative cookies and adult-only leaf motif.
+add(a,'M0 783H900V856H0Z',1,50,820);add(a,'M0 856H900V1200H0Z',4,50,1150);
+for(let i=0;i<4;i++){let x=24+i*221;easyRect(a,x,889,190,282,15,5);easyRect(a,x+14,904,162,252,12,6);easyRect(a,x+37,925,116,35,8,11)}
+for(const [x,y,c] of [[140,773,12],[261,766,18],[640,768,13],[760,773,12]]){add(a,ellipse(x,y,59,19),11,x,y);add(a,ellipse(x,y-11,57,26),c,x,y-11);for(let i=0;i<4;i++){let p=at(x,y-10,i*Math.PI/2,19);vipDot(a,...p,6,19)}}
+easyRect(a,346,725,208,58,15,2);easyRect(a,366,704,168,32,10,3);
+for(let i=0;i<3;i++){let x=397+i*53;add(a,ellipse(x,716,20,10),14,x,716)}
+for(const [x,y,c] of [[80,530,6],[820,530,4],[112,640,14],[788,640,6],[450,90,5]])sparkle(a,x,y,26,c);
+return a}
+
+const cartoonBuilders={'bow-puppy':puppy,'cupcake-party':sweets,'gloss-party':makeup,'ocean-postcard':beachScene,'cozy-reading':readingScene,'space-adventure':spaceScene,'retro-music':musicScene,'cannabis-secret-garden':cannabisGarden,'magic-mushroom-forest':mushroomForest,'felix-groovy-lounge':felixLounge,'cheshire-neon-night':cheshireNight,'oswald-edible-bakery':oswaldBakery};
 
 const escape=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const cache={};
