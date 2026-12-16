@@ -926,6 +926,204 @@ function ctadPinball(){
  return a;
 }
 cartoonBuilders['vintage-pinball']=ctadPinball;
+
+// Original 420 collection expansion, final batch.
+function ctadFinalScene(){
+ const a=[],p=(d,c,x=450,y=600,s=12)=>a.push({d,c,x,y,t:'',s});
+ const r=(x,y,w,h,c)=>p(`M${x} ${y}h${w}v${h}h${-w}Z`,c,x+w/2,y+h/2);
+ const rr=(x,y,w,h,q,c)=>p(`M${x+q} ${y}H${x+w-q}Q${x+w} ${y} ${x+w} ${y+q}V${y+h-q}Q${x+w} ${y+h} ${x+w-q} ${y+h}H${x+q}Q${x} ${y+h} ${x} ${y+h-q}V${y+q}Q${x} ${y} ${x+q} ${y}Z`,c,x+w/2,y+h/2);
+ const e=(x,y,rx,ry,c)=>p(`M${x-rx} ${y}a${rx} ${ry} 0 1 0 ${rx*2} 0a${rx} ${ry} 0 1 0 ${-rx*2} 0Z`,c,x,y);
+ const o=(x,y,z,c)=>e(x,y,z,z,c);
+ const poly=(v,c)=>p('M'+v.map(q=>q.join(' ')).join('L')+'Z',c,v.reduce((s,q)=>s+q[0],0)/v.length,v.reduce((s,q)=>s+q[1],0)/v.length);
+ const star=(x,y,z,c)=>p(`M${x} ${y-z}Q${x+z*.18} ${y-z*.18} ${x+z} ${y}Q${x+z*.18} ${y+z*.18} ${x} ${y+z}Q${x-z*.18} ${y+z*.18} ${x-z} ${y}Q${x-z*.18} ${y-z*.18} ${x} ${y-z}Z`,c,x,y,9);
+ const beam=(x,y,X,Y,w,c)=>{let l=Math.hypot(X-x,Y-y)||1,dx=(Y-y)*w/l/2,dy=-(X-x)*w/l/2;poly([[x+dx,y+dy],[X+dx,Y+dy],[X-dx,Y-dy],[x-dx,y-dy]],c)};
+ const leaf=(x,y,ang,l,c,serrated=false)=>{let t=ang*Math.PI/180;const q=(u,v)=>[+(x+u*Math.cos(t)-v*Math.sin(t)).toFixed(2),+(y+u*Math.sin(t)+v*Math.cos(t)).toFixed(2)];if(serrated){poly([q(0,0),q(l*.22,-l*.1),q(l*.3,-l*.055),q(l*.4,-l*.15),q(l*.48,-l*.065),q(l*.62,-l*.13),q(l*.72,-l*.05),q(l,0),q(l*.72,l*.05),q(l*.62,l*.13),q(l*.48,l*.065),q(l*.4,l*.15),q(l*.3,l*.055),q(l*.22,l*.1)],c)}else{p(`M${q(0,0).join(' ')}Q${q(l*.4,-l*.35).join(' ')} ${q(l,0).join(' ')}Q${q(l*.4,l*.35).join(' ')} ${q(0,0).join(' ')}Z`,c,...q(l*.43,0));beam(x,y,...q(l*.82,0),2,15)}};
+ const fan=(x,y,l)=>{for(let j=0;j<7;j++)leaf(x,y,-160+j*23.333,l*(1-.13*Math.abs(j-3)),[12,13,14,15,14,13,12][j],true)};
+ const moon=(x,y,z)=>{o(x,y,z,19);o(x-z*.16,y-z*.11,z*.82,20);e(x-z*.31,y-z*.29,z*.12,z*.07,21);e(x+z*.24,y+z*.24,z*.17,z*.09,18)};
+ const sky=(n=20,limit=340)=>{for(let j=0;j<n;j++)star(24+(j*137)%852,24+(j*79)%limit,6+j%4*3,[18,20,21,25][j%4])};
+ const flower=(x,y,z,c)=>{for(let j=0;j<8;j++){let t=j*Math.PI/4;e(x+Math.cos(t)*z*.64,y+Math.sin(t)*z*.64,z*.34,z*.34,c)}o(x,y,z*.34,18);o(x,y,z*.14,20)};
+ const pot=(x,y,s,kind=0)=>{for(let i=0;i<3;i++){let X=x+(i-1)*s*.32,Y=y-s*(.92+.28*(i%2));beam(x,y,X,Y,s*.035,12);if(kind===0)fan(X,Y,s*.48);else for(let j=0;j<5;j++)leaf(X,Y,-150+j*30,s*.52,[12,13,14,15,14][j])}poly([[x-s*.38,y-s*.12],[x+s*.38,y-s*.12],[x+s*.26,y+s*.48],[x-s*.26,y+s*.48]],26);rr(x-s*.42,y-s*.17,s*.84,s*.13,s*.035,19);for(let j=0;j<3;j++)beam(x-s*.22+j*s*.22,y,x-s*.17+j*s*.17,y+s*.39,s*.045,25)};
+ const arch=(x,y,w,h,c)=>p(`M${x} ${y+h}V${y+w/2}A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2}V${y+h}Z`,c,x+w/2,y+h*.7);
+ return {a,p,r,rr,e,o,poly,star,beam,leaf,fan,moon,sky,flower,pot,arch};
+}
+defs['botanical-greenhouse']={"title":"Botanical Greenhouse","description":"Victorian glass conservatory with leafy botanical specimens, ornate hanging baskets and patterned tiles.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+function ctadGreenhouse(){
+ const {a,p,r,rr,e,o,poly,star,beam,leaf,fan,moon,sky,flower,pot,arch}=ctadFinalScene();
+ r(0,0,900,1200,1);sky(28,340);moon(730,105,68);
+ // Victorian conservatory, vaulted glass, masonry foundation and brick-lined path.
+ arch(53,75,794,1030,19);arch(70,93,760,1000,23);
+ for(let i=0;i<8;i++){let x=79+i*96;r(x,465,91,560,[23,24,30,28][i%4]);beam(x,465,x,1025,9,7);}
+ for(let i=0;i<8;i++){let t=-Math.PI+i*Math.PI/7;beam(450,473,450+Math.cos(t)*375,473+Math.sin(t)*375,8,19)}
+ for(let y=473;y<1050;y+=134)r(77,y,746,10,7);
+ arch(337,306,226,664,7);arch(352,321,196,636,1);
+ p('M367 950V419A83 83 0 0 1 533 419V950Z',24,450,600);
+ for(let y=470;y<920;y+=100)r(366,y,168,7,19);
+ r(445,418,10,531,19);o(469,694,9,20);o(429,694,9,20);
+ r(0,1025,900,175,9);
+ for(let i=0;i<8;i++){let y=995+i*29,w=(y-790)*1.35;for(let j=0;j<7;j++){let x=450-w+j*2*w/7;poly([[x,y],[x+2*w/7-2,y],[x+2*w/7+4,y+27],[x-4,y+27]],[8,10,11,19][(i+j)%4]);}}
+ // layered specimen shelves and individual pots.
+ for(const [x,y,w] of [[82,660,242],[576,660,242],[68,914,282],[550,914,282]]){
+  r(x,y,w,22,9);r(x+6,y+4,w-12,7,19);beam(x+14,y+22,x+14,y+111,10,7);beam(x+w-14,y+22,x+w-14,y+111,10,7);
+  for(let j=0;j<3;j++)pot(x+w*(j+.5)/3,y-31,65+j%2*12,(j+Math.round(x))%2);
+ }
+ // Hanging baskets, trailing foliage.
+ for(const x of [205,695]){beam(x-70,206,x,379,5,7);beam(x+70,206,x,379,5,7);e(x,382,61,20,13);p(`M${x-61} 382Q${x-40} 447 ${x} 448Q${x+40} 447 ${x+61} 382Z`,9,x,413);for(let j=0;j<8;j++){let X=x-55+j*15,Y=390+(j%3)*27;beam(X,380,X-13,Y+66,3,12);leaf(X,Y+22,140,38,14);leaf(X-10,Y+46,40,33,15);flower(X,Y+50,10,[22,25,27][j%3]);}}
+ // Decorative botanical specimen in floor planters.
+ pot(130,1134,126,0);pot(770,1134,126,0);
+ for(let i=0;i<6;i++){let x=258+i*77;flower(x,1190,19,[22,25,27][i%3]);}
+ // brass window border details.
+ for(let i=0;i<10;i++){o(61,470+i*62,7,20);o(839,470+i*62,7,20)}
+ return a;
+}
+cartoonBuilders['botanical-greenhouse']=ctadGreenhouse;
+defs['neon-bowling-alley']={"title":"Neon Bowling Alley","description":"Glowing retro bowling lanes, jewel-toned pin decks and patterned bowling balls.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+function ctadBowling(){
+ const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,flower,pot}=ctadFinalScene();
+ r(0,0,900,1200,0);r(0,430,900,770,7);
+ // Ceiling panels and illuminated trusses.
+ for(let i=0;i<6;i++){let x=i*150;poly([[x,0],[x+135,0],[450+(x+135-450)*.36,423],[450+(x-450)*.36,423]],[1,2,16][i%3]);beam(x+64,0,450+(x+64-450)*.36,420,5,25)}
+ rr(63,68,774,162,18,9);rr(77,82,746,134,12,19);rr(89,94,722,110,8,3);
+ for(let i=0;i<11;i++){let x=113+i*67;star(x,149,24,[22,25,24,27][i%4]);o(x,149,5,20)}
+ // Three pin decks, lane boards and perspective gutters.
+ for(let k=0;k<3;k++){let X=105+k*235;rr(X,283,219,187,12,16);rr(X+10,294,199,165,8,3);rr(X+20,305,179,148,8,1);fan(X+109,383,43);r(X+21,427,177,26,8);
+  let l=17+k*297,rrx=l+280;
+  poly([[X+13,470],[X+206,470],[rrx,1200],[l,1200]],19);
+  for(let j=0;j<11;j++){let t=j/11,u=(j+1)/11;poly([[X+13+t*193,470],[X+13+u*193-1,470],[l+u*280-2,1200],[l+t*280,1200]],[10,11,18,29][j%4]);}
+  for(let j=0;j<7;j++){let x=X+30+j*26,y=484+(j%3)*12;let h=47+(j%2)*7;p(`M${x-7} ${y+h}Q${x-14} ${y+h*.65} ${x-5} ${y+h*.33}Q${x-13} ${y} ${x} ${y}Q${x+13} ${y} ${x+5} ${y+h*.33}Q${x+14} ${y+h*.65} ${x+7} ${y+h}Z`,21,x,y+h*.73);r(x-5,y+h*.32,10,6,22);}
+  for(let i=0;i<5;i++){let x=l+30+i*55,y=867-Math.abs(i-2)*21;poly([[x,y],[x+8,y+19],[x-8,y+19]],7);}
+ }
+ // ball return in foreground with a stack of luminous bowling balls.
+ rr(308,958,284,222,40,3);rr(323,976,254,185,32,16);rr(337,989,226,157,24,7);
+ for(const [x,y,z,c] of [[386,1037,51,22],[510,1037,51,23],[450,1110,55,25]]){o(x,y,z,c);e(x-z*.28,y-z*.35,z*.24,z*.12,21);for(const [dx,dy] of [[-10,-12],[10,-12],[0,10]])o(x+dx,y+dy,6,3);}
+ for(let i=0;i<8;i++){let x=30+i*120;star(x,250+(i%2)*8,16,[18,20,22,25][i%4]);}
+ pot(60,1144,80,0);pot(840,1144,80,0);
+ return a;
+}
+cartoonBuilders['neon-bowling-alley']=ctadBowling;
+defs['rooftop-observatory']={"title":"Rooftop Observatory","description":"A brass telescope, art deco rooftop, city skyline and celestial constellations.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+function ctadObservatory(){
+ const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,flower,pot}=ctadFinalScene();
+ r(0,0,900,1200,0);
+ // Layered nebula ribbons, planets, constellations and city silhouette.
+ p('M0 135Q180 20 365 164T900 102V241Q620 372 365 246T0 249Z',1,450,205);
+ p('M0 180Q180 66 365 204T900 151V195Q620 308 365 227T0 221Z',16,450,207);
+ sky(65,600);moon(707,132,84);
+ o(190,193,56,23);e(190,193,88,17,19);o(190,193,48,24);p('M102 193Q190 228 278 193L267 207Q190 247 113 207Z',18,190,220);
+ const con=[[94,328],[187,285],[241,360],[359,315],[425,415]];for(let i=1;i<con.length;i++)beam(...con[i-1],...con[i],3,28);for(const q of con)star(...q,12,20);
+ r(0,674,900,526,7);
+ for(let i=0;i<15;i++){let x=i*61,h=55+(i*43)%183;r(x,680-h,53,h,[3,4,6,1][i%4]);for(let j=0;j<3;j++)for(let k=0;k<Math.floor(h/33);k++)r(x+7+j*15,692-h+k*30,7,12,[18,20,25][(i+j+k)%3]);}
+ // Rooftop parapet and terrace patterned stone.
+ r(0,688,900,36,19);r(0,724,900,136,9);for(let i=0;i<9;i++){rr(9+i*100,737,82,104,9,10);star(50+i*100,789,20,18);}
+ r(0,861,900,339,8);for(let i=0;i<6;i++)for(let j=0;j<8;j++)poly([[j*113,i*57+861],[j*113+111,i*57+861],[j*113+111,i*57+916],[j*113,i*57+916]],[6,7,8,9][(i+j)%4]);
+ // Oversize brass observatory telescope on ornate tripod, angled up at the night sky.
+ for(const [x,y] of [[225,1157],[480,1170],[695,1136]]){beam(470,728,x,y,28,3);beam(470,728,x,y,13,19);rr(x-28,y-10,56,23,7,8);}
+ o(470,728,58,9);o(470,728,46,19);o(470,728,27,3);o(470,728,12,20);
+ let t=-40*Math.PI/180;let q=(u,v)=>[470+u*Math.cos(t)-v*Math.sin(t),618+u*Math.sin(t)+v*Math.cos(t)];
+ const body=(u,U,w,c)=>poly([q(u,-w),q(U,-w),q(U,w),q(u,w)],c);
+ body(-275,263,66,16);body(-262,251,52,19);body(-243,229,40,23);body(-243,229,12,24);
+ for(const u of [-222,-140,-45,45,140,225])body(u,u+13,59,20);
+ body(242,286,77,7);body(250,284,63,19);
+ const end=q(286,0);e(end[0],end[1],26,68,3);e(end[0],end[1],18,49,28);
+ body(-315,-269,33,3);body(-324,-311,39,19);
+ // Side instrument, star chart and decorative cannabis-leaf medallion.
+ rr(68,890,157,186,13,9);rr(78,900,137,166,9,1);o(146,969,53,19);o(146,969,47,2);fan(146,1006,50);
+ for(let i=0;i<8;i++)star(84+(i*37)%118,912+(i*29)%143,6,20);
+ pot(790,1077,116,0);pot(80,1172,78,1);
+ return a;
+}
+cartoonBuilders['rooftop-observatory']=ctadObservatory;
+defs['surreal-carnival']={"title":"Surreal Carnival","description":"Illuminated Ferris wheel, striped circus tents, lanterns and a whimsical ticket booth.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+function ctadCarnival(){
+ const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,flower,pot,arch}=ctadFinalScene();
+ r(0,0,900,1200,1);sky(42,500);moon(750,118,71);
+ p('M0 636Q170 564 330 655T660 631T900 604V1200H0Z',9,450,1000);
+ p('M0 831Q220 742 450 830T900 785V1200H0Z',10,450,1120);
+ // Giant ferris wheel with two nested rings, spokes and individual gondolas.
+ const cx=450,cy=430,R=300;
+ for(const [x,y] of [[285,855],[615,855]]){beam(cx,cy,x,y,27,7);beam(cx,cy,x,y,13,19);}
+ o(cx,cy,R,19);o(cx,cy,R-12,3);o(cx,cy,R-23,17);o(cx,cy,R-34,1);
+ for(let i=0;i<12;i++){let t=i*Math.PI/6,x=cx+Math.sin(t)*(R-22),y=cy+Math.cos(t)*(R-22);beam(cx,cy,x,y,7,[19,20,25][i%3]);for(let j=0;j<2;j++)o(cx+Math.sin(t)*(R-6-j*19),cy+Math.cos(t)*(R-6-j*19),6,20);}
+ for(let i=0;i<12;i++){let t=i*Math.PI/6,x=cx+Math.sin(t)*R,y=cy+Math.cos(t)*R;beam(x,y,x,y+18,5,19);rr(x-28,y+17,56,49,10,[22,23,25,27][i%4]);rr(x-19,y+23,38,24,4,24);r(x-28,y+50,56,8,19);}
+ o(cx,cy,64,7);o(cx,cy,54,19);o(cx,cy,43,16);fan(cx,cy+33,46);o(cx,cy,6,20);
+ // Striped circus tents frame the midway, with scalloped trim and doorway.
+ function tent(x,y,w,h,c){poly([[x-w*.53,y-h*.48],[x,y-h],[x+w*.53,y-h*.48]],c);for(let i=0;i<6;i++){let X=x-w*.53+i*w*1.06/6;poly([[x,y-h],[X,y-h*.48],[X+w*1.06/6,y-h*.48]],[c,21][i%2]);}
+ r(x-w*.48,y-h*.48,w*.96,h*.48,c);for(let i=0;i<6;i++)r(x-w*.48+i*w*.16,y-h*.48,w*.16,h*.48,[c,25][i%2]);
+ arch(x-w*.17,y-h*.38,w*.34,h*.38,3);for(let i=0;i<7;i++)e(x-w*.45+i*w*.15,y-h*.48,w*.075,h*.04,19);beam(x,y-h,x,y-h-34,4,19);poly([[x,y-h-34],[x+38,y-h-24],[x,y-h-12]],22);}
+ tent(163,1030,295,354,22);tent(732,1045,300,360,23);
+ // Ticket booth, decorative lamps, cobblestone path.
+ rr(351,887,198,184,12,19);rr(363,901,174,158,8,9);rr(377,913,146,73,7,3);r(380,949,140,10,18);for(let i=0;i<4;i++)star(394+i*37,930,8,20);
+ r(380,1005,140,40,16);fan(450,1037,36);
+ for(let i=0;i<4;i++){let x=282+i*112;beam(x,804,x,1100,6,7);rr(x-13,791,26,42,9,19);rr(x-7,798,14,28,4,20);}
+ for(let i=0;i<20;i++){let x=17+(i*107)%866,y=1092+(i*47)%105;e(x,y,12+i%4*5,7+i%3*3,[8,11,18,27][i%4]);}
+ pot(70,1170,86,0);pot(830,1170,86,1);
+ return a;
+}
+cartoonBuilders['surreal-carnival']=ctadCarnival;
+defs['moonlit-train']={"title":"Moonlit Train Carriage","description":"Art deco sleeper carriage with velvet seats, night landscapes, tea service and decorative luggage.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+function ctadTrain(){
+ const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,flower,pot,arch}=ctadFinalScene();
+ r(0,0,900,1200,7);
+ // Restored art deco sleeper carriage, polished ceiling and panoramic night windows.
+ p('M0 0H900L740 291H160Z',9,450,76);
+ for(let i=0;i<7;i++){let x=i*150;poly([[x,0],[x+136,0],[450+(x+136-450)*.65,275],[450+(x-450)*.65,275]],[9,10,16][i%3]);}
+ rr(260,32,380,99,30,19);rr(273,45,354,73,23,20);for(let i=0;i<6;i++)o(305+i*58,82,11,21);
+ r(0,281,900,463,8);
+ for(let k=0;k<3;k++){let x=39+k*278;rr(x,240,266,443,29,19);rr(x+12,252,242,419,21,3);rr(x+22,262,222,399,15,1);
+  let cx=x+133;for(let j=0;j<14;j++)star(x+30+(j*47)%206,279+(j*71)%230,5+j%3*3,[18,20,25][j%3]);if(k===1)moon(cx,348,51);else{o(cx+29,335,33,23);e(cx+29,335,49,11,19);}
+  p(`M${x+22} 540L${x+68} 465 ${x+100} 513 ${x+152} 436 ${x+244} 531V661H${x+22}Z`,2,cx,540);
+  p(`M${x+22} 592Q${x+88} 519 ${x+144} 590T${x+244} 567V661H${x+22}Z`,12,cx,615);
+  for(let j=0;j<5;j++){let X=x+30+j*43,Y=605-(j%2)*16;poly([[X,Y-42],[X-14,Y+12],[X+14,Y+12]],13);r(X-2,Y+12,4,15,9)}
+  r(x+22,584,222,7,19);
+  // Velvet curtains and tassels.
+  p(`M${x+10} 254H${x+67}Q${x+63} 425 ${x+33} 523L${x+56} 659H${x+10}Z`,26,x+25,438);
+  p(`M${x+256} 254H${x+199}Q${x+203} 425 ${x+233} 523L${x+210} 659H${x+256}Z`,16,x+242,438);
+  beam(x+15,520,x+41,520,9,19);beam(x+225,520,x+251,520,9,19);
+ }
+ r(0,700,900,500,6);
+ // Opposing upholstered seats, side armrests, tufted panels.
+ for(const [x,c] of [[28,22],[573,16]]){rr(x,674,299,366,32,7);rr(x+13,687,273,330,24,c);for(let j=0;j<4;j++){rr(x+25+j*62,701,55,208,12,[c,25,26,17][j]);for(let k=0;k<3;k++)o(x+52+j*62,738+k*60,6,19);}
+  rr(x+12,899,275,117,24,9);rr(x+22,909,255,75,15,c);rr(x-5,860,38,161,14,19);rr(x+266,860,38,161,14,19);r(x+31,1016,238,32,3);}
+ // central table with tea service, record-style coaster and cannabis print on luggage.
+ e(450,922,161,48,3);e(450,911,157,43,19);e(450,905,145,34,10);r(438,932,24,205,7);e(450,1140,80,18,3);
+ for(const x of [397,503]){e(x,904,30,12,21);rr(x-22,861,44,43,10,25);e(x,861,22,8,19);e(x,861,15,4,9);e(x+25,880,10,13,19);e(x+25,880,5,7,10);}
+ rr(328,1041,245,119,14,9);rr(340,1053,221,95,8,26);r(357,1053,15,95,19);r(529,1053,15,95,19);fan(450,1127,61);
+ for(let i=0;i<8;i++){let x=15+i*125;star(x,1180,13,20)}
+ return a;
+}
+cartoonBuilders['moonlit-train']=ctadTrain;
+defs['underwater-submarine']={"title":"Underwater Submarine Party","description":"Retro jewel-toned submarine with alien friends, brass portholes, colorful fish and underwater botanicals.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+function ctadSubmarine(){
+ const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,flower,pot}=ctadFinalScene();
+ r(0,0,900,1200,23);
+ // Deep sea, drifting currents and sea bed.
+ for(let i=0;i<7;i++){let y=45+i*131;p(`M0 ${y}Q220 ${y+60} 450 ${y}T900 ${y}V${y+77}Q670 ${y+128} 450 ${y+77}T0 ${y+77}Z`,[0,1,2,23,24,28,30][i],450,y+40);}
+ p('M0 1018Q155 938 300 1007T650 992T900 1016V1200H0Z',9,450,1120);
+ for(let i=0;i<17;i++){let x=20+(i*113)%856,y=1090+(i*51)%105;e(x,y,12+i%4*7,7+i%3*4,[8,10,11,18,27][i%5]);}
+ for(const x of [43,145,751,858]){for(let j=0;j<5;j++){let X=x+(j-2)*17,Y=1000-j%3*41;beam(x,1150,X,Y,7,12);fan(X,Y,52)}}
+ // Colorful party submarine: hull with brass bands, tail and periscope.
+ e(450,777,382,72,3);
+ poly([[150,492],[37,395],[37,549],[124,599],[37,650],[37,800],[155,700]],16);
+ poly([[126,530],[57,440],[57,535],[143,586]],25);poly([[126,668],[57,761],[57,670],[143,620]],22);
+ rr(83,475,738,312,150,19);rr(96,488,712,286,140,18);
+ p('M100 639Q111 775 244 774H676Q785 766 803 639Z',27,450,735);
+ p('M113 575Q156 501 248 501H658Q756 507 789 575Z',20,450,520);
+ for(const x of [223,674]){r(x,500,17,260,19);for(let j=0;j<8;j++)o(x+8,510+j*33,5,21)}
+ // Top conning tower and periscope, separate ornamental panels.
+ rr(332,364,236,128,22,19);rr(344,376,212,106,15,16);rr(357,387,186,71,13,25);
+ for(let i=0;i<4;i++){rr(369+i*45,397,36,46,9,23);star(387+i*45,420,9,20);}
+ rr(423,255,41,111,9,19);rr(423,255,111,37,9,18);rr(512,245,43,58,10,7);rr(522,256,24,35,6,24);
+ // Three portholes with dancing alien silhouettes and festive interior.
+ for(let k=0;k<3;k++){let x=268+k*180,y=624;o(x,y,77,7);o(x,y,66,19);o(x,y,55,23);o(x,y,49,1);for(let j=0;j<8;j++){let t=j*Math.PI/4;o(x+Math.cos(t)*61,y+Math.sin(t)*61,4,21);}
+  let c=[14,25,24][k];e(x,y+18,25,28,c);e(x,y-13,32,24,c);e(x-13,y-17,9,11,3);e(x+13,y-17,9,11,3);o(x-15,y-20,2,21);o(x+11,y-20,2,21);beam(x-19,y+9,x-35,y-3,7,c);beam(x+19,y+9,x+35,y-9,7,c);star(x,y-38,7,20);}
+ // Hull decorations, propeller and underwater music bubbles.
+ for(let i=0;i<8;i++){let x=195+i*72;star(x,736,11,[20,22,25,16][i%4]);}
+ o(450,536,23,16);fan(450,552,25);
+ for(let i=0;i<33;i++){let x=31+(i*139)%838,y=54+(i*67)%959;if(x>100&&x<820&&y>450&&y<799)continue;let z=6+i%4*4;o(x,y,z,30);o(x-2,y-2,z*.43,21);}
+ for(const [x,y,z,c] of [[157,205,54,22],[716,339,62,25],[645,922,49,27],[281,946,57,16]]){poly([[x-z*.65,y],[x-z*1.3,y-z*.6],[x-z*1.3,y+z*.6]],c);e(x,y,z,z*.56,c);for(let j=0;j<3;j++)e(x-z*.33+j*z*.27,y,z*.07,z*.42,19);o(x+z*.65,y-z*.08,z*.11,3);o(x+z*.67,y-z*.1,z*.035,21);}
+ for(let i=0;i<5;i++)flower(215+i*117,1175,20,[22,25,27][i%3]);
+ return a;
+}
+cartoonBuilders['underwater-submarine']=ctadSubmarine;
 const escape=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const cache={};
 function get(id){if(!defs[id])return null;if(cache[id])return cache[id];const regions=(cartoonBuilders[id]||(id==='garden'?garden:butterfly))();const used=[...new Set(regions.map(r=>r.c))].sort((a,b)=>a-b);const palette=used.map(i=>defs[id].palette[i]);const mapped=regions.map((r,i)=>({...r,c:used.indexOf(r.c),id:i}));return cache[id]={...defs[id],id,width:W,height:H,palette,regions:mapped}}
