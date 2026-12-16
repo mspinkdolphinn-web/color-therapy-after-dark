@@ -71,3 +71,5 @@ Five new generated flat-color cartoon illustrations have been prepared locally a
 - Melting Rainbow Smiley Dreamscape: full-color generated image uploaded and verified; 60 total, 33 adult. Next: cosmic elf guitarist, witch/fairy, woodland picnic, plus separately approved psychedelic woman. Mobile tests pending.
 
 - Moonlit Elf Guitarist: original full-color cartoon uploaded and verified; 61 total, 34 adult. Remaining: witch/fairy, woodland picnic and psychedelic woman. Mobile tests pending.
+
+- Witch & Fairy Cauldron: cropped from the owner's supplied six-panel screenshot, compressed to WebP, uploaded as a separate source script, and registered in the 21+ gallery and mascot studio. 62 total, 35 adult. Remaining: Woodland Friends Picnic and Psychedelic Melting Woman. Mobile runtime validation and live deployment confirmation remain pending.
