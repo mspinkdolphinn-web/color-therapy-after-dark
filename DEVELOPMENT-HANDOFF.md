@@ -65,3 +65,5 @@ Five new generated flat-color cartoon illustrations have been prepared locally a
 
 ## Distinct cartoon expansion
 - Vampire Barbershop: approved colored artwork uploaded and registered; 58 total designs, 31 adult designs. Separate black-and-white variation is not registered as a duplicate. Remaining planned distinct designs: skeleton/werewolf carnival, melting rainbow face, three-eyed musician, witch/fairy candy clouds, magical woodland picnic. Mobile tests remain outstanding.
+
+- Skeleton & Werewolf Carnival: approved final line art with original sign, cannabis motifs, bong and double cup retained; region-based flat-color guide uploaded and registered. 59 total, 32 adult designs. Remaining four distinct cartoon concepts: melting rainbow face, three-eyed musician, witch/fairy candy clouds, magical woodland picnic. Mobile runtime validation pending.
