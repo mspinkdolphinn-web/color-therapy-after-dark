@@ -775,7 +775,7 @@ function ctadBatchScene(){
  const star=(x,y,z,c)=>p(`M${x} ${y-z}Q${x+z*.18} ${y-z*.18} ${x+z} ${y}Q${x+z*.18} ${y+z*.18} ${x} ${y+z}Q${x-z*.18} ${y+z*.18} ${x-z} ${y}Q${x-z*.18} ${y-z*.18} ${x} ${y-z}Z`,c,x,y,9);
  const beam=(x,y,X,Y,w,c)=>{let l=Math.hypot(X-x,Y-y)||1,dx=(Y-y)*w/l/2,dy=-(X-x)*w/l/2;poly([[x+dx,y+dy],[X+dx,Y+dy],[X-dx,Y-dy],[x-dx,y-dy]],c)};
  const leaf=(x,y,ang,l,c)=>{let t=ang*Math.PI/180;const q=(u,v)=>[+(x+u*Math.cos(t)-v*Math.sin(t)).toFixed(2),+(y+u*Math.sin(t)+v*Math.cos(t)).toFixed(2)];poly([q(0,0),q(l*.22,-l*.1),q(l*.3,-l*.055),q(l*.4,-l*.15),q(l*.48,-l*.065),q(l*.62,-l*.13),q(l*.72,-l*.05),q(l,0),q(l*.72,l*.05),q(l*.62,l*.13),q(l*.48,l*.065),q(l*.4,l*.15),q(l*.3,l*.055),q(l*.22,l*.1)],c)};
- const fan=(x,y,l)=>{for(let j=0;j<7;j++)leaf(x,y,-160+j*23.333,l*(1-.13*Math.abs(j-3)),[12,13,14,15,14,13,12][j]);};
+ const fan=(x,y,l)=>{for(let j=0;j<7;j++){let t=j*2*Math.PI/7,cx=x+Math.cos(t)*l*.33,cy=y-l*.5+Math.sin(t)*l*.33; e(cx,cy,l*.20,l*.20,[12,13,14,15,14,13,12][j])}};
  const moon=(x,y,z)=>{o(x,y,z,19);o(x-z*.16,y-z*.11,z*.82,20);e(x-z*.31,y-z*.29,z*.12,z*.07,21);e(x+z*.24,y+z*.24,z*.17,z*.09,18)};
  const sky=(n=20,limit=340)=>{for(let j=0;j<n;j++)star(24+(j*137)%852,24+(j*79)%limit,6+j%4*3,[18,20,21,25][j%4])};
  const tile=(y,rows,cols,cs)=>{let h=(1200-y)/rows,w=900/cols;for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)poly([[j*w,y+i*h],[(j+1)*w-2,y+i*h],[(j+1)*w-2,y+(i+1)*h-2],[j*w,y+(i+1)*h-2]],cs[(i+j)%cs.length])};
@@ -786,7 +786,7 @@ function ctadBatchScene(){
  const pot=(x,y,s)=>{for(let i=0;i<3;i++){let X=x+(i-1)*s*.32,Y=y-s*(.92+.28*(i%2));beam(x,y,X,Y,s*.035,12);fan(X,Y,s*.48)}poly([[x-s*.38,y-s*.12],[x+s*.38,y-s*.12],[x+s*.26,y+s*.48],[x-s*.26,y+s*.48]],26);rr(x-s*.42,y-s*.17,s*.84,s*.13,s*.035,19);for(let j=0;j<3;j++)beam(x-s*.22+j*s*.22,y,x-s*.17+j*s*.17,y+s*.39,s*.045,25)};
  return {a,p,r,rr,e,o,poly,star,beam,leaf,fan,moon,sky,tile,mushroom,flower,planet,car,pot};
 }
-defs['retro-drive-in']={"title":"Retro Drive-In Movie Theater","description":"Retro space film, neon marquee, vintage cars and botanical accents under a starry sky.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+defs['retro-drive-in']={"title":"Retro Drive-In Movie Theater","description":"Retro space film, neon marquee, vintage cars and botanical accents under a starry sky.","category":"Retro & Hobbies","access":"premium","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
 function ctadDriveIn(){
  const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,tile,planet,car,pot}=ctadBatchScene();
  r(0,0,900,1200,0);r(0,350,900,850,6);sky(30,290);moon(770,103,66);
@@ -812,7 +812,7 @@ function ctadDriveIn(){
  return a;
 }
 cartoonBuilders['retro-drive-in']=ctadDriveIn;
-defs['psychedelic-aquarium']={"title":"Psychedelic Aquarium","description":"Jewel-colored tropical fish, surreal jellyfish, coral and a brass aquarium frame.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+defs['psychedelic-aquarium']={"title":"Psychedelic Aquarium","description":"Jewel-colored tropical fish, surreal jellyfish, coral and a brass aquarium frame.","category":"Dreamland","access":"premium","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
 function ctadAquarium(){
  const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,planet,mushroom,flower}=ctadBatchScene();
  r(0,0,900,1200,0);r(0,68,900,996,23);
@@ -839,7 +839,7 @@ function ctadAquarium(){
  return a;
 }
 cartoonBuilders['psychedelic-aquarium']=ctadAquarium;
-defs['desert-festival']={"title":"Desert Music Festival","description":"Moonlit desert concert stage, striped tents, festival lanterns and cacti.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+defs['desert-festival']={"title":"Desert Music Festival","description":"Moonlit desert concert stage, striped tents, festival lanterns and cacti.","category":"Retro & Hobbies","access":"premium","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
 function ctadDesertFestival(){
  const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,flower,car,pot}=ctadBatchScene();
  r(0,0,900,1200,1);sky(35,270);moon(728,133,93);
@@ -869,7 +869,7 @@ function ctadDesertFestival(){
  return a;
 }
 cartoonBuilders['desert-festival']=ctadDesertFestival;
-defs['mushroom-night-market']={"title":"Mushroom Village Night Market","description":"Whimsical mushroom-roofed shops, glowing lanterns, flowers and patterned winding paths.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+defs['mushroom-night-market']={"title":"Mushroom Village Night Market","description":"Whimsical mushroom-roofed shops, glowing lanterns, flowers and patterned winding paths.","category":"Dreamland","access":"premium","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
 function ctadMushroomMarket(){
  const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,tile,mushroom,flower,pot}=ctadBatchScene();
  r(0,0,900,1200,0);sky(32,320);moon(453,128,78);
@@ -894,7 +894,7 @@ function ctadMushroomMarket(){
  return a;
 }
 cartoonBuilders['mushroom-night-market']=ctadMushroomMarket;
-defs['vintage-pinball']={"title":"Vintage Pinball Arcade","description":"Cosmic pinball cabinet with illustrated backglass, neon bumpers and colorful retro details.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+defs['vintage-pinball']={"title":"Vintage Pinball Arcade","description":"Cosmic pinball cabinet with illustrated backglass, neon bumpers and colorful retro details.","category":"Retro & Hobbies","access":"premium","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
 function ctadPinball(){
  const {a,p,r,rr,e,o,poly,star,beam,fan,planet,moon,sky,tile}=ctadBatchScene();
  r(0,0,900,1200,0);r(0,740,900,460,7);tile(900,6,8,[3,7,8,10]);
@@ -938,7 +938,7 @@ function ctadFinalScene(){
  const star=(x,y,z,c)=>p(`M${x} ${y-z}Q${x+z*.18} ${y-z*.18} ${x+z} ${y}Q${x+z*.18} ${y+z*.18} ${x} ${y+z}Q${x-z*.18} ${y+z*.18} ${x-z} ${y}Q${x-z*.18} ${y-z*.18} ${x} ${y-z}Z`,c,x,y,9);
  const beam=(x,y,X,Y,w,c)=>{let l=Math.hypot(X-x,Y-y)||1,dx=(Y-y)*w/l/2,dy=-(X-x)*w/l/2;poly([[x+dx,y+dy],[X+dx,Y+dy],[X-dx,Y-dy],[x-dx,y-dy]],c)};
  const leaf=(x,y,ang,l,c,serrated=false)=>{let t=ang*Math.PI/180;const q=(u,v)=>[+(x+u*Math.cos(t)-v*Math.sin(t)).toFixed(2),+(y+u*Math.sin(t)+v*Math.cos(t)).toFixed(2)];if(serrated){poly([q(0,0),q(l*.22,-l*.1),q(l*.3,-l*.055),q(l*.4,-l*.15),q(l*.48,-l*.065),q(l*.62,-l*.13),q(l*.72,-l*.05),q(l,0),q(l*.72,l*.05),q(l*.62,l*.13),q(l*.48,l*.065),q(l*.4,l*.15),q(l*.3,l*.055),q(l*.22,l*.1)],c)}else{p(`M${q(0,0).join(' ')}Q${q(l*.4,-l*.35).join(' ')} ${q(l,0).join(' ')}Q${q(l*.4,l*.35).join(' ')} ${q(0,0).join(' ')}Z`,c,...q(l*.43,0));beam(x,y,...q(l*.82,0),2,15)}};
- const fan=(x,y,l)=>{for(let j=0;j<7;j++)leaf(x,y,-160+j*23.333,l*(1-.13*Math.abs(j-3)),[12,13,14,15,14,13,12][j],true)};
+ const fan=(x,y,l)=>{for(let j=0;j<7;j++){let t=j*2*Math.PI/7,cx=x+Math.cos(t)*l*.33,cy=y-l*.5+Math.sin(t)*l*.33; e(cx,cy,l*.20,l*.20,[12,13,14,15,14,13,12][j])}};
  const moon=(x,y,z)=>{o(x,y,z,19);o(x-z*.16,y-z*.11,z*.82,20);e(x-z*.31,y-z*.29,z*.12,z*.07,21);e(x+z*.24,y+z*.24,z*.17,z*.09,18)};
  const sky=(n=20,limit=340)=>{for(let j=0;j<n;j++)star(24+(j*137)%852,24+(j*79)%limit,6+j%4*3,[18,20,21,25][j%4])};
  const flower=(x,y,z,c)=>{for(let j=0;j<8;j++){let t=j*Math.PI/4;e(x+Math.cos(t)*z*.64,y+Math.sin(t)*z*.64,z*.34,z*.34,c)}o(x,y,z*.34,18);o(x,y,z*.14,20)};
@@ -946,7 +946,7 @@ function ctadFinalScene(){
  const arch=(x,y,w,h,c)=>p(`M${x} ${y+h}V${y+w/2}A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2}V${y+h}Z`,c,x+w/2,y+h*.7);
  return {a,p,r,rr,e,o,poly,star,beam,leaf,fan,moon,sky,flower,pot,arch};
 }
-defs['botanical-greenhouse']={"title":"Botanical Greenhouse","description":"Victorian glass conservatory with leafy botanical specimens, ornate hanging baskets and patterned tiles.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+defs['botanical-greenhouse']={"title":"Botanical Greenhouse","description":"Victorian glass conservatory with leafy botanical specimens, ornate hanging baskets and patterned tiles.","category":"Bloom & Butterfly","access":"premium","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
 function ctadGreenhouse(){
  const {a,p,r,rr,e,o,poly,star,beam,leaf,fan,moon,sky,flower,pot,arch}=ctadFinalScene();
  r(0,0,900,1200,1);sky(28,340);moon(730,105,68);
@@ -976,7 +976,7 @@ function ctadGreenhouse(){
  return a;
 }
 cartoonBuilders['botanical-greenhouse']=ctadGreenhouse;
-defs['neon-bowling-alley']={"title":"Neon Bowling Alley","description":"Glowing retro bowling lanes, jewel-toned pin decks and patterned bowling balls.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+defs['neon-bowling-alley']={"title":"Neon Bowling Alley","description":"Glowing retro bowling lanes, jewel-toned pin decks and patterned bowling balls.","category":"Retro & Hobbies","access":"premium","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
 function ctadBowling(){
  const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,flower,pot}=ctadFinalScene();
  r(0,0,900,1200,0);r(0,430,900,770,7);
@@ -1000,7 +1000,7 @@ function ctadBowling(){
  return a;
 }
 cartoonBuilders['neon-bowling-alley']=ctadBowling;
-defs['rooftop-observatory']={"title":"Rooftop Observatory","description":"A brass telescope, art deco rooftop, city skyline and celestial constellations.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+defs['rooftop-observatory']={"title":"Rooftop Observatory","description":"A brass telescope, art deco rooftop, city skyline and celestial constellations.","category":"Dreamland","access":"premium","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
 function ctadObservatory(){
  const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,flower,pot}=ctadFinalScene();
  r(0,0,900,1200,0);
@@ -1025,14 +1025,14 @@ function ctadObservatory(){
  body(242,286,77,7);body(250,284,63,19);
  const end=q(286,0);e(end[0],end[1],26,68,3);e(end[0],end[1],18,49,28);
  body(-315,-269,33,3);body(-324,-311,39,19);
- // Side instrument, star chart and decorative cannabis-leaf medallion.
+ // Side instrument, star chart and decorative floral medallion.
  rr(68,890,157,186,13,9);rr(78,900,137,166,9,1);o(146,969,53,19);o(146,969,47,2);fan(146,1006,50);
  for(let i=0;i<8;i++)star(84+(i*37)%118,912+(i*29)%143,6,20);
  pot(790,1077,116,0);pot(80,1172,78,1);
  return a;
 }
 cartoonBuilders['rooftop-observatory']=ctadObservatory;
-defs['surreal-carnival']={"title":"Surreal Carnival","description":"Illuminated Ferris wheel, striped circus tents, lanterns and a whimsical ticket booth.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+defs['surreal-carnival']={"title":"Surreal Carnival","description":"Illuminated Ferris wheel, striped circus tents, lanterns and a whimsical ticket booth.","category":"Retro & Hobbies","access":"premium","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
 function ctadCarnival(){
  const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,flower,pot,arch}=ctadFinalScene();
  r(0,0,900,1200,1);sky(42,500);moon(750,118,71);
@@ -1059,7 +1059,7 @@ function ctadCarnival(){
  return a;
 }
 cartoonBuilders['surreal-carnival']=ctadCarnival;
-defs['moonlit-train']={"title":"Moonlit Train Carriage","description":"Art deco sleeper carriage with velvet seats, night landscapes, tea service and decorative luggage.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+defs['moonlit-train']={"title":"Moonlit Train Carriage","description":"Art deco sleeper carriage with velvet seats, night landscapes, tea service and decorative luggage.","category":"Luxury & Travel","access":"premium","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
 function ctadTrain(){
  const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,flower,pot,arch}=ctadFinalScene();
  r(0,0,900,1200,7);
@@ -1083,7 +1083,7 @@ function ctadTrain(){
  // Opposing upholstered seats, side armrests, tufted panels.
  for(const [x,c] of [[28,22],[573,16]]){rr(x,674,299,366,32,7);rr(x+13,687,273,330,24,c);for(let j=0;j<4;j++){rr(x+25+j*62,701,55,208,12,[c,25,26,17][j]);for(let k=0;k<3;k++)o(x+52+j*62,738+k*60,6,19);}
   rr(x+12,899,275,117,24,9);rr(x+22,909,255,75,15,c);rr(x-5,860,38,161,14,19);rr(x+266,860,38,161,14,19);r(x+31,1016,238,32,3);}
- // central table with tea service, record-style coaster and cannabis print on luggage.
+ // central table with tea service, record-style coaster and floral print on luggage.
  e(450,922,161,48,3);e(450,911,157,43,19);e(450,905,145,34,10);r(438,932,24,205,7);e(450,1140,80,18,3);
  for(const x of [397,503]){e(x,904,30,12,21);rr(x-22,861,44,43,10,25);e(x,861,22,8,19);e(x,861,15,4,9);e(x+25,880,10,13,19);e(x+25,880,5,7,10);}
  rr(328,1041,245,119,14,9);rr(340,1053,221,95,8,26);r(357,1053,15,95,19);r(529,1053,15,95,19);fan(450,1127,61);
@@ -1091,7 +1091,7 @@ function ctadTrain(){
  return a;
 }
 cartoonBuilders['moonlit-train']=ctadTrain;
-defs['underwater-submarine']={"title":"Underwater Submarine Party","description":"Retro jewel-toned submarine with alien friends, brass portholes, colorful fish and underwater botanicals.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+defs['underwater-submarine']={"title":"Underwater Submarine Party","description":"Retro jewel-toned submarine with alien friends, brass portholes, colorful fish and underwater botanicals.","category":"Dreamland","access":"premium","difficulty":"Advanced","palette":["#191b38","#3e326b","#7562aa","#171c28","#3a4154","#676378","#30354c","#634d65","#a088a0","#6c4757","#ac6b7d","#edb4a0","#225b46","#409368","#78c07b","#c0e1a2","#562878","#9a61b7","#f1bc65","#b98347","#ffe5a1","#fff7e6","#ec6c96","#207f92","#6bc9c1","#d9a6ec","#b44870","#ff986d","#7fa2db","#ead0b8","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
 function ctadSubmarine(){
  const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,flower,pot}=ctadFinalScene();
  r(0,0,900,1200,23);
