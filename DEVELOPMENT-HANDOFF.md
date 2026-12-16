@@ -58,3 +58,7 @@ Art direction: rich, original, detailed, solid-color illustration with clear sep
 - Mobile Weed Truck and Retro Alien Diner files are present in main; mobile runtime and live deployment still need verification.
 - Gallery footer now calculates the count directly from registered cards rather than a hard-coded number.
 - Do not rebuild the app or replace approved artwork to resume a new conversation.
+
+## Mascot expansion — December 15, 2026
+
+Five new generated flat-color cartoon illustrations have been prepared locally as `mascot-artwork.js`. They are NOT in the repository yet: the image-generation file transfer is unavailable through the GitHub connector. The gallery and `mascot-studio.html` are already committed; the gallery will automatically show the five designs after `mascot-artwork.js` is uploaded at repository root. Existing registered count remains 52 (25 adult); expected after the asset upload is 57 (30 adult). New planned total: 98. The user's preferred direction is expressive, simple TV-cartoon characters, not geometric scenery. Runtime/mobile tests and individual visual approval remain outstanding. Two of the new illustrations feature closely related nug/pizza pairings.
