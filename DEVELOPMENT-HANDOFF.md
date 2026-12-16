@@ -4,9 +4,9 @@ Updated December 15, 2026. This file is the ongoing handoff between development 
 
 ## Inventory (source-code audit, not a completed device test)
 
-- 41 registered gallery entries: 22 standalone HTML artworks and 19 built-in vector artworks.
-- 14 registered 21+ designs: 11 standalone and 3 vector. Target: 25, leaving 11 to add.
-- Launch target: 93 entries total (68 general, including 3 free; 25 age-gated). 52 entries still to add.
+- 52 registered gallery entries: 22 standalone HTML artworks and 30 built-in vector artworks.
+- 25 registered 21+ designs: 11 standalone and 14 vector. Target: 25; registration target reached, mobile validation pending.
+- Launch target: 93 entries total (68 general, including 3 free; 25 age-gated). 41 entries still to add.
 - Current membership is a local preview; real billing, account authentication, and server-side entitlement enforcement are not implemented.
 
 ### Existing 21+ collection
@@ -25,18 +25,23 @@ Updated December 15, 2026. This file is the ongoing handoff between development 
 13. Magic Mushroom Forest
 14. Cosmic Record Shop (397 defined vector paths, 29 palette colors; mobile runtime test pending)
 
-## Next artwork batch (proposed, not yet created)
-- Retro drive-in movie theater
-- Psychedelic aquarium
-- Desert festival campsite
-- Mushroom village night market
-- Vintage pinball arcade
-- Botanical greenhouse
-- Neon bowling alley
-- Rooftop observatory
-- Surreal carnival
-- Moonlit train carriage
-- Underwater submarine party
+15. Retro Drive-In Movie Theater (328 defined vector paths; mobile runtime test pending)
+16. Psychedelic Aquarium (563 defined vector paths; mobile runtime test pending)
+17. Desert Music Festival (292 defined vector paths; mobile runtime test pending)
+18. Mushroom Village Night Market (476 defined vector paths; mobile runtime test pending)
+19. Vintage Pinball Arcade (237 defined vector paths; mobile runtime test pending)
+20. Botanical Greenhouse (918 defined vector paths; mobile runtime test pending)
+21. Neon Bowling Alley (249 defined vector paths; mobile runtime test pending)
+22. Rooftop Observatory (444 defined vector paths; mobile runtime test pending)
+23. Surreal Carnival (315 defined vector paths; mobile runtime test pending)
+24. Moonlit Train Carriage (211 defined vector paths; mobile runtime test pending)
+25. Underwater Submarine Party (432 defined vector paths; mobile runtime test pending)
+
+## Next steps
+
+- Test all 25 420 artworks in the live mobile app; verify actual selectable regions, coloring controls and save/resume.
+- Review visual quality with the owner; these new artworks are original programmatically drawn vector illustrations, not the previously approved image-generated art style.
+- Expand the 27 registered general pictures toward the 68-picture target, then validate billing and access controls before launch.
 
 Art direction: rich, original, detailed, solid-color illustration with clear separable regions, varied compositions, and a polished hand-drawn look. Avoid repeated lounge scenes. User approval of specific new artwork is not assumed.
 
@@ -48,6 +53,7 @@ Art direction: rich, original, detailed, solid-color illustration with clear sep
 - Update this inventory after upload; do not count a concept or a source-only image as a tested coloring page.
 
 ## Latest changes
+- All eleven remaining 420 designs added; gallery and studio updated to art-library version 35. Source registration confirmed; browser and mobile tests remain outstanding.
 - Cosmic Record Shop added to the vector library and placed first in the 420 gallery; source registration verified, device test pending.
 - Mobile Weed Truck and Retro Alien Diner files are present in main; mobile runtime and live deployment still need verification.
 - Gallery footer now calculates the count directly from registered cards rather than a hard-coded number.
