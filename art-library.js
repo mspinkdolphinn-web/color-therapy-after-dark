@@ -762,6 +762,170 @@ function cosmicRecordShop(){
  return a;
 }
 cartoonBuilders['cosmic-record-shop']=cosmicRecordShop;
+
+// Original 420 collection expansion, batch one.
+function ctadBatchScene(){
+ const a=[];
+ const p=(d,c,x=450,y=600,s=12)=>a.push({d,c,x,y,t:'',s});
+ const r=(x,y,w,h,c)=>p(`M${x} ${y}h${w}v${h}h${-w}Z`,c,x+w/2,y+h/2);
+ const rr=(x,y,w,h,q,c)=>p(`M${x+q} ${y}H${x+w-q}Q${x+w} ${y} ${x+w} ${y+q}V${y+h-q}Q${x+w} ${y+h} ${x+w-q} ${y+h}H${x+q}Q${x} ${y+h} ${x} ${y+h-q}V${y+q}Q${x} ${y} ${x+q} ${y}Z`,c,x+w/2,y+h/2);
+ const e=(x,y,rx,ry,c)=>p(`M${x-rx} ${y}a${rx} ${ry} 0 1 0 ${rx*2} 0a${rx} ${ry} 0 1 0 ${-rx*2} 0Z`,c,x,y);
+ const o=(x,y,z,c)=>e(x,y,z,z,c);
+ const poly=(v,c)=>p('M'+v.map(q=>q.join(' ')).join('L')+'Z',c,v.reduce((s,q)=>s+q[0],0)/v.length,v.reduce((s,q)=>s+q[1],0)/v.length);
+ const star=(x,y,z,c)=>p(`M${x} ${y-z}Q${x+z*.18} ${y-z*.18} ${x+z} ${y}Q${x+z*.18} ${y+z*.18} ${x} ${y+z}Q${x-z*.18} ${y+z*.18} ${x-z} ${y}Q${x-z*.18} ${y-z*.18} ${x} ${y-z}Z`,c,x,y,9);
+ const beam=(x,y,X,Y,w,c)=>{let l=Math.hypot(X-x,Y-y)||1,dx=(Y-y)*w/l/2,dy=-(X-x)*w/l/2;poly([[x+dx,y+dy],[X+dx,Y+dy],[X-dx,Y-dy],[x-dx,y-dy]],c)};
+ const leaf=(x,y,ang,l,c)=>{let t=ang*Math.PI/180;const q=(u,v)=>[+(x+u*Math.cos(t)-v*Math.sin(t)).toFixed(2),+(y+u*Math.sin(t)+v*Math.cos(t)).toFixed(2)];poly([q(0,0),q(l*.22,-l*.1),q(l*.3,-l*.055),q(l*.4,-l*.15),q(l*.48,-l*.065),q(l*.62,-l*.13),q(l*.72,-l*.05),q(l,0),q(l*.72,l*.05),q(l*.62,l*.13),q(l*.48,l*.065),q(l*.4,l*.15),q(l*.3,l*.055),q(l*.22,l*.1)],c)};
+ const fan=(x,y,l)=>{for(let j=0;j<7;j++)leaf(x,y,-160+j*23.333,l*(1-.13*Math.abs(j-3)),[12,13,14,15,14,13,12][j]);};
+ const moon=(x,y,z)=>{o(x,y,z,19);o(x-z*.16,y-z*.11,z*.82,20);e(x-z*.31,y-z*.29,z*.12,z*.07,21);e(x+z*.24,y+z*.24,z*.17,z*.09,18)};
+ const sky=(n=20,limit=340)=>{for(let j=0;j<n;j++)star(24+(j*137)%852,24+(j*79)%limit,6+j%4*3,[18,20,21,25][j%4])};
+ const tile=(y,rows,cols,cs)=>{let h=(1200-y)/rows,w=900/cols;for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)poly([[j*w,y+i*h],[(j+1)*w-2,y+i*h],[(j+1)*w-2,y+(i+1)*h-2],[j*w,y+(i+1)*h-2]],cs[(i+j)%cs.length])};
+ const mushroom=(x,y,w,h,c1,c2)=>{p(`M${x-w*.12} ${y-h*.55}Q${x-w*.05} ${y-h*.3} ${x-w*.22} ${y}Q${x} ${y+h*.06} ${x+w*.22} ${y}Q${x+w*.05} ${y-h*.3} ${x+w*.12} ${y-h*.55}Z`,21,x,y-h*.2);e(x,y-h*.53,w*.5,h*.12,c2);p(`M${x-w*.5} ${y-h*.53}Q${x-w*.47} ${y-h*1.12} ${x} ${y-h}Q${x+w*.47} ${y-h*1.12} ${x+w*.5} ${y-h*.53}Q${x} ${y-h*.42} ${x-w*.5} ${y-h*.53}Z`,c1,x,y-h*.78);for(let j=0;j<5;j++)e(x+(j-2)*w*.145,y-h*(.73+.13*(1-Math.abs(j-2)/2)),w*.055,h*.04,20);};
+ const flower=(x,y,z,c)=>{for(let j=0;j<8;j++){let t=j*Math.PI/4;e(x+Math.cos(t)*z*.64,y+Math.sin(t)*z*.64,z*.34,z*.34,c)}o(x,y,z*.34,18);o(x,y,z*.14,20)};
+ const planet=(x,y,z,c)=>{e(x,y,z*1.65,z*.33,18);o(x,y,z,c);p(`M${x-z*.85} ${y-z*.39}Q${x} ${y-z*.03} ${x+z*.83} ${y-z*.4}L${x+z*.94} ${y-z*.11}Q${x} ${y+z*.29} ${x-z*.94} ${y-z*.1}Z`,25,x,y-z*.1);p(`M${x-z*1.65} ${y}Q${x} ${y+z*.51} ${x+z*1.65} ${y}L${x+z*1.52} ${y+z*.15}Q${x} ${y+z*.69} ${x-z*1.52} ${y+z*.15}Z`,19,x,y+z*.44)};
+ const car=(x,y,s,c)=>{let w=220*s,h=130*s; e(x,y+h*.42,w*.53,h*.12,3);for(let k of [-1,1]){o(x+k*w*.29,y+h*.25,h*.24,3);o(x+k*w*.29,y+h*.25,h*.145,8);o(x+k*w*.29,y+h*.25,h*.07,20)}p(`M${x-w*.49} ${y+h*.16}V${y-h*.08}Q${x-w*.4} ${y-h*.2} ${x-w*.3} ${y-h*.25}L${x-w*.17} ${y-h*.48}Q${x} ${y-h*.57} ${x+w*.19} ${y-h*.46}L${x+w*.34} ${y-h*.23}Q${x+w*.51} ${y-h*.14} ${x+w*.51} ${y+h*.19}Q${x} ${y+h*.3} ${x-w*.49} ${y+h*.16}Z`,c,x,y+h*.1);poly([[x-w*.25,y-h*.23],[x-w*.13,y-h*.43],[x-w*.025,y-h*.43],[x-w*.025,y-h*.23]],23);poly([[x+w*.015,y-h*.43],[x+w*.15,y-h*.41],[x+w*.29,y-h*.23],[x+w*.015,y-h*.23]],24);r(x-w*.35,y+h*.03,w*.7,h*.07,20);rr(x-w*.44,y-h*.04,w*.14,h*.12,h*.025,22);rr(x+w*.3,y-h*.04,w*.14,h*.12,h*.025,22);rr(x-w*.17,y+h*.12,w*.34,h*.1,h*.02,8);};
+ const pot=(x,y,s)=>{for(let i=0;i<3;i++){let X=x+(i-1)*s*.32,Y=y-s*(.92+.28*(i%2));beam(x,y,X,Y,s*.035,12);fan(X,Y,s*.48)}poly([[x-s*.38,y-s*.12],[x+s*.38,y-s*.12],[x+s*.26,y+s*.48],[x-s*.26,y+s*.48]],26);rr(x-s*.42,y-s*.17,s*.84,s*.13,s*.035,19);for(let j=0;j<3;j++)beam(x-s*.22+j*s*.22,y,x-s*.17+j*s*.17,y+s*.39,s*.045,25)};
+ return {a,p,r,rr,e,o,poly,star,beam,leaf,fan,moon,sky,tile,mushroom,flower,planet,car,pot};
+}
+defs['retro-drive-in']={"title":"Retro Drive-In Movie Theater","description":"Retro space film, neon marquee, vintage cars and botanical accents under a starry sky.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+function ctadDriveIn(){
+ const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,tile,planet,car,pot}=ctadBatchScene();
+ r(0,0,900,1200,0);r(0,350,900,850,6);sky(30,290);moon(770,103,66);
+ p('M0 376L92 271 160 332 269 242 384 349 491 270 627 352 730 259 900 376Z',1,120,343);
+ p('M0 440L133 336 225 401 374 320 508 417 665 341 900 430V490H0Z',2,65,424);
+ for(let i=0;i<8;i++){let x=20+i*120;beam(x,465,x+32,690,8,8);o(x,463,13,19)}
+ // Giant illuminated cinema screen; retro space film within the frame.
+ for(let x of [168,710]){r(x,490,22,244,3);r(x+5,500,8,219,8)}
+ rr(101,178,698,416,19,9);rr(117,193,666,385,12,19);rr(130,207,640,357,8,3);r(142,219,616,333,1);
+ planet(475,352,83,16);moon(224,303,44);
+ for(let i=0;i<21;i++)star(160+(i*97)%570,235+(i*47)%290,6+i%3*4,20);
+ e(410,472,133,26,8);p('M289 447Q410 388 531 447L570 475Q410 526 250 475Z',23,400,482);e(410,449,111,33,24);e(410,433,55,32,25);e(396,423,18,9,21);
+ for(let i=0;i<7;i++)o(300+i*36,477,8,[19,22,27][i%3]);fan(677,523,59);
+ // Rows of parked cars on perspective lane.
+ p('M314 586H586L900 1200H0Z',7,450,883);
+ for(let y=650;y<1170;y+=93){let w=(y-570)*.065;r(450-w/2,y,w,34,20)}
+ for(const [x,y,s,c] of [[115,698,.66,22],[328,700,.72,25],[572,702,.74,23],[786,698,.66,26],[130,870,1.04,27],[390,879,1.15,16],[710,873,1.1,24],[220,1092,1.42,29],[680,1092,1.42,22]])car(x,y,s,c);
+ // Entrance marquee and border light bulbs.
+ rr(26,45,286,116,20,9);rr(38,57,262,92,14,17);rr(50,69,238,68,9,2);
+ for(let i=0;i<10;i++){o(51+i*24,55,6,20);o(51+i*24,151,6,20)}
+ for(let i=0;i<4;i++)star(82+i*56,103,15,[20,22,25,18][i]);
+ pot(53,1158,93);pot(847,1158,93);
+ return a;
+}
+cartoonBuilders['retro-drive-in']=ctadDriveIn;
+defs['psychedelic-aquarium']={"title":"Psychedelic Aquarium","description":"Jewel-colored tropical fish, surreal jellyfish, coral and a brass aquarium frame.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+function ctadAquarium(){
+ const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,planet,mushroom,flower}=ctadBatchScene();
+ r(0,0,900,1200,0);r(0,68,900,996,23);
+ for(let i=0;i<6;i++){let y=92+i*151;p(`M0 ${y}Q210 ${y+64} 450 ${y}T900 ${y}V${y+85}Q670 ${y+132} 450 ${y+85}T0 ${y+85}Z`,[1,2,23,24,28,30][i],450,y+45);}
+ for(let i=0;i<7;i++)poly([[100+i*110,69],[145+i*110,69],[400+i*90,835],[325+i*90,835]], [24,28,30][i%3]);
+ // Organic rock bed and coral branches.
+ p('M0 996Q130 913 250 990T500 961T900 986V1200H0Z',10,450,1120);
+ p('M0 1082Q180 1020 355 1093T680 1060T900 1090V1200H0Z',11,450,1160);
+ for(let i=0;i<20;i++){let x=22+(i*107)%856,y=1080+(i*53)%107;e(x,y,15+i%4*8,7+i%3*3,[8,18,19,25,26,27][i%6]);}
+ for(let i=0;i<6;i++){let x=40+i*164,y=1035+(i%2)*54;for(let j=0;j<5;j++){let X=x+(j-2)*22,Y=y-90-(j%3)*38;beam(x,y,X,Y,12,[12,13,14][j%3]);fan(X,Y,53)}}
+ for(let i=0;i<6;i++){let x=70+i*151,y=1050;for(let j=0;j<5;j++){let X=x+(j-2)*15,Y=y-120-(j%3)*30;beam(x,y,X,Y,9,[22,26,27][i%3]);o(X,Y,13,[22,25,27][(j+i)%3]);o(X,Y,5,21)}}
+ function fish(x,y,z,c,dir=1){let s=z/100;let q=(u,v)=>[x+u*s*dir,y+v*s];poly([q(-48,0),q(-99,-47),q(-99,47)],c);poly([q(-52,0),q(-88,-23),q(-88,23)],25);p(`M${q(-57,0).join(' ')}Q${q(-10,-63).join(' ')} ${q(48,-37).join(' ')}Q${q(85,0).join(' ')} ${q(48,37).join(' ')}Q${q(-10,63).join(' ')} ${q(-57,0).join(' ')}Z`,c,x,y);for(let j=0;j<4;j++){let X=-35+j*19;poly([q(X,-34+Math.abs(j-1)*5),q(X+8,-35+Math.abs(j-1)*5),q(X+16,28),q(X+8,37)], [19,21,24,26][j]);}o(...q(44,-6),10*s,21);o(...q(47,-6),5*s,3);poly([q(-2,13),q(23,18),q(5,39)],22)}
+ for(const v of [[220,280,132,27,1],[670,361,113,25,-1],[351,590,157,22,-1],[737,730,122,19,1],[132,787,99,26,1],[468,865,75,14,1]])fish(...v);
+ // Central ornamental jellyfish, tiered bell and long curved tentacles.
+ for(let i=0;i<10;i++){let x=314+i*30;let y=516+(i%3)*15;p(`M${x} ${y}Q${x-40} 620 ${x+4} 700T${x-7} 834L${x+4} 838Q${x+46} 755 ${x+15} 699T${x+14} ${y}Z`,[16,17,22,25,28][i%5],x+5,714)}
+ p('M284 519Q272 310 450 319Q628 310 616 519Q450 586 284 519Z',17,450,397);
+ p('M302 505Q307 350 450 340Q593 350 598 505Q450 554 302 505Z',25,450,389);
+ for(let i=0;i<7;i++){let x=326+i*41;e(x,487-(i%2)*19,14,22,[22,27,21,28][i%4]);}
+ e(450,520,166,19,19);
+ for(let i=0;i<38;i++){let x=45+(i*151)%810,y=115+(i*91)%865;let z=5+i%4*3;o(x,y,z,30);o(x-1,y-1,z*.45,21);}
+ // Curved brass viewing frame and porthole corners.
+ r(0,0,900,65,7);r(0,1139,900,61,7);for(let x of [0,862])r(x,0,38,1200,8);
+ for(let i=0;i<18;i++){o(25+i*50,31,9,19);o(25+i*50,1171,9,19)}
+ return a;
+}
+cartoonBuilders['psychedelic-aquarium']=ctadAquarium;
+defs['desert-festival']={"title":"Desert Music Festival","description":"Moonlit desert concert stage, striped tents, festival lanterns and cacti.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+function ctadDesertFestival(){
+ const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,flower,car,pot}=ctadBatchScene();
+ r(0,0,900,1200,1);sky(35,270);moon(728,133,93);
+ p('M0 397L85 333 157 362 231 248 328 366 420 308 522 386 640 260 754 351 900 277V650H0Z',16,100,420);
+ p('M0 503Q190 395 390 494T900 465V1200H0Z',9,450,1000);
+ p('M0 663Q200 555 455 651T900 603V1200H0Z',10,450,800);
+ p('M0 876Q215 767 430 876T900 823V1200H0Z',11,450,1120);
+ // Festival main stage with scalloped shade fabric and speaker towers.
+ for(const x of [190,696]){beam(x,426,x,759,17,3);r(x-13,565,42,181,4);for(let j=0;j<3;j++){o(x+8,594+j*49,17,5);o(x+8,594+j*49,7,3)}}
+ p('M152 437Q450 268 748 437L704 499Q450 386 196 499Z',26,450,409);
+ for(let i=0;i<8;i++){let x=177+i*70;poly([[x,435],[x+36,413],[x+70,435],[x+48,470],[x+20,470]],[22,25,27,18][i%4]);}
+ rr(258,502,384,226,14,3);rr(271,515,358,200,8,2);
+ for(let i=0;i<7;i++){let x=292+i*52;poly([[x,530],[x+10,530],[x+57,700],[x+26,700]],[23,24,25,16,22][i%5]);}
+ o(450,614,79,16);o(450,614,65,25);fan(450,652,65);
+ r(232,728,436,35,7);for(let i=0;i<12;i++)o(249+i*36,746,9,[18,20,22,25][i%4]);
+ // tents in foreground with separate fabric panels.
+ function tent(x,y,w,h,c){e(x,y,w*.58,h*.12,8);poly([[x-w*.5,y],[x,y-h],[x+w*.5,y]],c);poly([[x,y-h],[x+w*.5,y],[x+w*.19,y]],25);poly([[x,y-h*.67],[x-w*.19,y],[x+w*.19,y]],3);poly([[x,y-h*.67],[x-w*.19,y],[x,y]],7);beam(x-w*.55,y,x,y-h,5,20);beam(x+w*.55,y,x,y-h,5,20);for(let i=0;i<5;i++)star(x-w*.26+i*w*.13,y-h*.15,7,20);}
+ tent(150,870,210,190,22);tent(757,894,230,208,23);tent(358,1103,274,239,16);tent(630,1157,255,219,27);
+ // String lights from tall poles.
+ for(const x of [42,860])beam(x,425,x,950,9,7);
+ p('M42 430Q450 640 860 430V437Q450 649 42 437Z',3,450,535);
+ for(let i=0;i<20;i++){let x=55+i*41,t=(x-42)/818,y=430+420*t*(1-t);beam(x,y,x,y+16,4,8);o(x,y+21,9,[18,20,22,24,25,27][i%6]);}
+ // Cacti, decorative planters and scattered festival lanterns.
+ for(const [x,y] of [[50,1046],[847,1080],[85,1180],[819,1180]]){rr(x-12,y-132,24,132,12,13);rr(x-42,y-97,31,18,8,14);rr(x-44,y-126,19,48,9,14);rr(x+10,y-68,32,17,8,12);rr(x+24,y-108,20,56,10,12);flower(x,y-139,19,22)}
+ for(let i=0;i<11;i++){let x=30+(i*137)%835,y=791+(i*71)%365;if(x>120&&x<780&&y>930)continue;rr(x,y,22,34,6,19);rr(x+4,y+7,14,18,3,20);o(x+11,y-2,5,18)}
+ pot(450,1175,72);
+ return a;
+}
+cartoonBuilders['desert-festival']=ctadDesertFestival;
+defs['mushroom-night-market']={"title":"Mushroom Village Night Market","description":"Whimsical mushroom-roofed shops, glowing lanterns, flowers and patterned winding paths.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+function ctadMushroomMarket(){
+ const {a,p,r,rr,e,o,poly,star,beam,fan,moon,sky,tile,mushroom,flower,pot}=ctadBatchScene();
+ r(0,0,900,1200,0);sky(32,320);moon(453,128,78);
+ p('M0 446Q140 243 290 403T570 385T900 345V1200H0Z',12,140,480);
+ p('M0 575Q180 400 370 555T730 498T900 562V1200H0Z',13,450,700);
+ p('M350 479H550Q622 840 900 1200H0Q278 840 350 479Z',9,450,1010);
+ for(let i=0;i<11;i++){let y=600+i*54,w=(y-430)*.59;for(let j=0;j<5;j++){let x=450-w+j*2*w/5;poly([[x,y],[x+2*w/5-3,y],[x+2*w/5+6,y+46],[x-6,y+46]],[7,8,10,11][(i+j)%4]);}}
+ function stall(x,y,w,h,c){let X=x-w/2,Y=y-h;rr(X,Y,w,h,12,19);rr(X+8,Y+8,w-16,h-16,8,8);rr(X+14,Y+40,w-28,h*.48,7,3);for(let j=0;j<3;j++){let xx=X+18+j*(w-36)/3;rr(xx,Y+62,(w-45)/3,48,4,[24,25,26,27][j]);o(xx+(w-45)/6,Y+84,9,20);}
+ for(let j=0;j<5;j++){let xx=X+j*w/5;poly([[xx,Y-9],[xx+w/5,Y-9],[xx+w/5+3,Y+30],[xx-3,Y+30]],[c,21][j%2]);}
+ r(X-8,Y+h*.57,w+16,14,19);for(let j=0;j<4;j++){let xx=X+12+j*(w-24)/4;rr(xx,Y+h*.68,(w-37)/4,h*.22,4,10);o(xx+(w-37)/8,Y+h*.78,7,20);}
+ mushroom(x,Y+1,w*1.17,h*.74,c,18);for(let k=0;k<2;k++){let xx=x+(k?1:-1)*w*.4;rr(xx-8,Y+36,16,27,4,20);o(xx,Y+36,6,19);}
+ }
+ stall(154,688,252,244,22);stall(745,676,250,232,16);stall(148,987,273,265,27);stall(752,989,269,269,25);
+ // Distant tiny mushroom dwellings.
+ for(const [x,y,w,h,c] of [[105,445,135,166,25],[260,478,100,122,22],[648,473,105,128,27],[804,432,125,164,16]]){mushroom(x,y,w,h,c,19);rr(x-13,y-h*.31,26,h*.3,9,7);o(x,y-h*.4,12,20)}
+ // Hanging lanterns on curved garland.
+ p('M40 332Q450 555 860 332V342Q450 567 40 342Z',7,450,449);
+ for(let i=0;i<13;i++){let x=55+i*65,t=(x-40)/820,y=335+446*t*(1-t);beam(x,y,x,y+28,4,19);rr(x-13,y+25,26,43,9,[18,22,25,27][i%4]);rr(x-6,y+31,12,30,4,20);}
+ for(const [x,y,w,h,c] of [[56,1164,95,110,22],[145,1185,112,135,16],[800,1164,107,126,25],[875,1193,84,102,27]])mushroom(x,y,w,h,c,18);
+ for(let i=0;i<10;i++){let x=240+(i*57)%420,y=906+(i*79)%275;flower(x,y,16+i%3*4,[22,25,27][i%3]);}
+ pot(450,1140,100);
+ return a;
+}
+cartoonBuilders['mushroom-night-market']=ctadMushroomMarket;
+defs['vintage-pinball']={"title":"Vintage Pinball Arcade","description":"Cosmic pinball cabinet with illustrated backglass, neon bumpers and colorful retro details.","category":"420 After Dark","access":"adult","difficulty":"Advanced","palette":["#1d1937","#403268","#7562a5","#171d2b","#3b3c51","#6b657b","#2c3346","#634c67","#9a829d","#674654","#b16b7c","#e8a897","#225844","#3c8a65","#79b978","#b9db9a","#572c7b","#9258b6","#f2bb65","#bc854c","#ffe5a3","#fff7e3","#e96891","#207d91","#6ac9c3","#d8a5ea","#b64571","#ff946b","#7b9ed9","#e6c0ae","#b8e6e9","#a0a5c7"],"minPieces":75,"minColors":15};
+function ctadPinball(){
+ const {a,p,r,rr,e,o,poly,star,beam,fan,planet,moon,sky,tile}=ctadBatchScene();
+ r(0,0,900,1200,0);r(0,740,900,460,7);tile(900,6,8,[3,7,8,10]);
+ for(let i=0;i<8;i++){let x=20+i*112;r(x,80,8,770,17);r(x+3,90,3,740,25);star(x+49,96,15,20)}
+ // Cabinet at three-quarter perspective, illuminated backglass and classic playfield.
+ poly([[128,155],[712,155],[778,205],[778,473],[712,513],[128,513]],3);
+ rr(112,133,604,371,24,9);rr(127,148,574,340,18,19);rr(139,160,550,317,10,1);
+ planet(290,290,76,16);planet(542,341,55,23);moon(575,222,43);
+ for(let i=0;i<25;i++)star(154+(i*107)%519,174+(i*53)%275,6+i%4*3,[18,20,22,25][i%4]);
+ fan(410,455,85);rr(232,175,351,43,8,3);for(let i=0;i<7;i++){rr(246+i*45,183,36,27,3,22);o(264+i*45,196,6,20)}
+ poly([[164,500],[678,500],[833,974],[60,974]],9);
+ poly([[181,514],[660,514],[805,950],[88,950]],19);
+ poly([[196,531],[644,531],[782,931],[112,931]],2);
+ // richly patterned lanes and bumpers.
+ for(let i=0;i<5;i++){let x=244+i*86;poly([[x,538],[x+12,538],[x+28,625],[x-6,625]],[22,25,27,23,24][i]);o(x+9,556,7,20);}
+ for(const [x,y,z,c] of [[295,650,47,22],[528,650,47,25],[413,738,55,23],[226,792,36,27],[606,792,36,16]]){o(x,y,z,3);o(x,y,z*.85,19);o(x,y,z*.68,c);o(x,y,z*.43,20);star(x,y,z*.3,22)}
+ for(const [x,y] of [[212,591],[613,591],[165,870],[677,870]]){rr(x-11,y-38,22,76,11,17);rr(x-6,y-30,12,60,6,25)}
+ for(let i=0;i<9;i++){let x=240+(i*63)%380,y=840+(i%3)*22;star(x,y,13,[18,20,25][i%3]);}
+ poly([[245,890],[265,875],[376,923],[371,940],[348,944]],22);poly([[590,890],[570,875],[459,923],[464,940],[487,944]],25);o(259,889,10,19);o(577,889,10,19);
+ for(let i=0;i<12;i++){let t=i/11,x=166+t*510,y=580+Math.sin(t*Math.PI)*23; o(x,y,7,[18,20,22,25][i%4]);}
+ // cabinet side trim, legs, coin door, buttons.
+ poly([[60,974],[833,974],[796,1092],[93,1092]],4);poly([[93,992],[800,992],[773,1078],[121,1078]],16);
+ for(let i=0;i<9;i++){let x=144+i*75;star(x,1033,19,[19,22,25,27][i%4]);}
+ rr(374,1000,139,76,10,3);rr(392,1015,41,45,4,8);rr(454,1015,41,45,4,8);r(409,1020,7,26,20);r(471,1020,7,26,20);
+ for(const x of [117,735]){poly([[x,1085],[x+48,1085],[x+27,1190],[x-8,1190]],3);poly([[x+8,1094],[x+23,1094],[x+4,1184],[x-2,1184]],8);o(x+10,1145,6,19)}
+ o(770,1029,20,22);o(770,1029,11,27);o(126,1029,20,23);o(126,1029,11,24);
+ // brass pinball and launching track.
+ o(709,918,18,21);o(703,912,6,30);beam(724,723,765,922,11,20);
+ return a;
+}
+cartoonBuilders['vintage-pinball']=ctadPinball;
 const escape=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const cache={};
 function get(id){if(!defs[id])return null;if(cache[id])return cache[id];const regions=(cartoonBuilders[id]||(id==='garden'?garden:butterfly))();const used=[...new Set(regions.map(r=>r.c))].sort((a,b)=>a-b);const palette=used.map(i=>defs[id].palette[i]);const mapped=regions.map((r,i)=>({...r,c:used.indexOf(r.c),id:i}));return cache[id]={...defs[id],id,width:W,height:H,palette,regions:mapped}}
