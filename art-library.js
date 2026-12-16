@@ -700,6 +700,68 @@ const cartoonBuilders={'bow-puppy':puppy,'cupcake-party':sweets,'gloss-party':ma
 
 // General premium classification: these scenes lack explicit 420 imagery.
 for(const [id,[category,description]] of Object.entries({"felix-groovy-lounge":["Retro & Hobbies","Vintage silent-film black cat in a cobalt and lime retro lounge with a cocktail."],"cheshire-neon-night":["Dreamland","A mischievous literary cat with teal and orange stripes, moonlit branches and neon mist."],"oswald-edible-bakery":["Food & Sweet Treats","Vintage black-and-white rabbit behind a turquoise and cherry-red bakery counter."],"popeye-chill-cruise":["Retro & Hobbies","Vintage sailor on a moonlit boat with a pipe and nautical scenery."],"mouse-cocktail-party":["Retro & Hobbies","Two silent-era mice in an emerald and gold Art Deco jazz lounge."],"pooh-honey-lounge":["Cute & Cuddly","Vintage storybook bear with amber honey jars in a woodland setting."],"alice-electric-garden":["Dreamland","An adult literary Alice in an electric blue and jade fantasy garden with a surreal tea party."]})){Object.assign(defs[id],{access:'premium',category,description})}
+
+// Original illustrated cosmic vinyl storefront, built from closed coloring paths.
+defs['cosmic-record-shop']={"title":"Cosmic Record Shop","category":"420 After Dark","description":"Art Deco vinyl storefront under a cosmic sky, jewel-toned album sleeves, retro turntable and cannabis botanical planters.","difficulty":"Advanced","access":"adult","palette":["#1d1537","#403265","#695098","#151925","#343044","#514963","#302c45","#72536b","#b1849b","#59374e","#a35b79","#d991a2","#225d45","#3d9261","#76ba6c","#b4d68b","#4d246e","#8250ad","#f6cd76","#dc965b","#ffe8ad","#fff8e7","#ed6d92","#207e86","#60c9bc","#e6a6f0","#b74572","#ff946b","#729cdb"],"minPieces":140,"minColors":22};
+function cosmicRecordShop(){
+ const a=[];
+ const P=(d,c,x,y,s=13)=>a.push({d,c,x,y,t:'',s});
+ const R=(x,y,w,h,c)=>P(`M${x} ${y}h${w}v${h}h${-w}Z`,c,x+w/2,y+h/2);
+ const E=(x,y,rx,ry,c)=>P(`M${x-rx} ${y}a${rx} ${ry} 0 1 0 ${rx*2} 0a${rx} ${ry} 0 1 0 ${-rx*2} 0Z`,c,x,y);
+ const C=(x,y,r,c)=>E(x,y,r,r,c);
+ const star=(x,y,r,c)=>P(`M${x} ${y-r}Q${x+r*.2} ${y-r*.2} ${x+r} ${y}Q${x+r*.2} ${y+r*.2} ${x} ${y+r}Q${x-r*.2} ${y+r*.2} ${x-r} ${y}Q${x-r*.2} ${y-r*.2} ${x} ${y-r}Z`,c,x,y,10);
+ const leaf=(x,y,angle,len,c)=>{
+  const p=(u,v)=>[x+Math.cos(angle)*u-Math.sin(angle)*v,y+Math.sin(angle)*u+Math.cos(angle)*v].map(n=>n.toFixed(2)).join(' ');
+  const d=`M${p(0,0)} L${p(len*.22,-len*.10)} ${p(len*.3,-len*.05)} ${p(len*.41,-len*.15)} ${p(len*.48,-len*.07)} ${p(len*.63,-len*.13)} ${p(len*.7,-len*.05)} ${p(len,0)} ${p(len*.7,len*.05)} ${p(len*.63,len*.13)} ${p(len*.48,len*.07)} ${p(len*.41,len*.15)} ${p(len*.3,len*.05)} ${p(len*.22,len*.10)}Z`;
+  P(d,c,x+Math.cos(angle)*len*.46,y+Math.sin(angle)*len*.46,8);
+ };
+ const fan=(x,y,len)=>{for(let j=0;j<7;j++)leaf(x,y,(-155+j*21.7)*Math.PI/180,len*(1-.12*Math.abs(j-3)),[12,13,14,15,14,13,12][j]);};
+ const record=(x,y,r,k)=>{C(x,y,r,3);C(x,y,r*.84,4);C(x,y,r*.72,3);C(x,y,r*.58,5);C(x,y,r*.41,k);C(x,y,r*.28,20);C(x,y,r*.095,3);};
+ // Art Deco storefront under a cosmic violet sky.
+ R(0,0,900,1200,0);R(0,780,900,420,6);
+ for(let i=0;i<7;i++){let y=880+i*49;for(let j=0;j<8;j++){let x=j*130-(i%2)*65;P(`M${x} ${y}h130l-20 42h-130Z`,[6,7,8,9][(i+j)%4],x+45,y+20,10)}}
+ for(let i=0;i<24;i++){let x=18+(i*137)%864,y=12+(i*73)%235;star(x,y,7+i%3*3,[18,20,21,25][i%4]);}
+ C(748,88,67,19);C(731,78,53,20);E(718,56,13,7,18);E(753,100,19,9,21);
+ // layered building architecture, brass frame and decorative facade.
+ R(44,211,812,656,9);R(59,231,782,615,10);R(71,255,758,583,11);
+ for(const x of [45,804]){R(x,244,51,605,7);R(x+7,252,37,581,8);for(let y=270;y<818;y+=56){R(x+9,y,32,7,20);}}
+ P('M44 240V170Q450 34 856 170V240Z',16,450,129);
+ P('M66 224V184Q450 65 834 184V224Z',17,450,151);
+ P('M97 210V186Q450 91 803 186V210Z',2,450,177);
+ // Letterforms built as closed regions, not text overlay: COSMIC.
+ const glyphs={C:['M0 0H47V11H12V47H47V58H0Z'],O:['M0 0H47V58H0Z M12 11V47H35V11Z'],S:['M0 0H47V11H12V23H47V58H0V47H35V35H0Z'],M:['M0 58V0H12L24 25 36 0H48V58H36V21L24 45 12 21V58Z'],I:['M0 0H40V11H26V47H40V58H0V47H14V11H0Z']};
+ const letters='COSMIC';for(let i=0;i<letters.length;i++){let x=270+i*61,y=132;for(let d of glyphs[letters[i]]){a.push({d,c:20+i%2,x:22,y:4,t:`translate(${x} ${y})`,s:8});}}
+ for(const x of [131,758]){C(x,192,27,4);C(x,192,20,5);C(x,192,12,22);C(x,192,4,20);}
+ // Window left, centered door, window right. Interiors differ.
+ for(const [x,w] of [[101,243],[362,176],[556,243]]){
+ R(x,269,w,474,7);R(x+11,280,w-22,450,2);
+ P(`M${x+13} 400Q${x+w/2} 274 ${x+w-13} 400V290H${x+13}Z`,1,x+w/2,310);
+ for(let j=0;j<5;j++)star(x+25+j*(w-50)/4,329+(j%2)*36,9,[18,20,22][j%3]);
+ R(x+10,415,w-20,11,20);R(x+10,606,w-20,11,20);
+ R(x+w/2-4,280,8,448,7);
+ }
+ // Left display: vinyl sleeves with individual graphics and record grooves.
+ for(let row=0;row<2;row++){for(let col=0;col<3;col++){let x=117+col*72,y=447+row*76;R(x,y,65,65,[17,23,24,26,27,28][(row*3+col)%6]);R(x+5,y+5,55,55,[1,2,10,11,16,25][(row*3+col)%6]);if((row+col)%2===0){record(x+32,y+32,23,[21,22,25][col]);}else{star(x+32,y+32,22,20);C(x+32,y+32,7,22);}}}
+ for(let i=0;i<3;i++){R(117+i*72,626,65,88,[10,17,24][i]);fan(149+i*72,693,43);}
+ // Door: brass handle, narrow glass, decorative etched moon and leaves.
+ R(373,617,154,111,16);R(384,627,132,90,17);P('M395 705Q450 625 505 705Z',23,450,691);C(450,670,18,20);
+ E(507,539,7,19,20);E(507,539,3,10,21);
+ C(450,482,53,3);C(450,482,46,4);C(450,482,36,5);C(450,482,21,26);C(450,482,8,20);
+ for(let i=0;i<4;i++)star(393+i*38,573,11,20);
+ // Right display: turntable, speaker pair and botanical prints.
+ for(let i=0;i<2;i++){let x=571+i*111;R(x,441,98,151,16);R(x+7,448,84,137,4);C(x+49,482,22,5);C(x+49,482,13,3);C(x+49,544,30,5);C(x+49,544,20,3);C(x+49,544,7,22);}
+ R(577,625,197,83,17);R(585,632,181,67,25);record(638,665,29,23);R(686,640,59,9,20);P('M737 647L746 651 720 684 713 680Z',3,731,666);C(747,648,7,21);
+ // awning and sidewalk display crates
+ for(let i=0;i<12;i++){let x=72+i*63;P(`M${x} 237H${x+63}L${x+69} 269Q${x+36} 288 ${x-6} 269Z`,[22,17,25,16][i%4],x+31,254);}
+ for(const [x,y] of [[92,800],[594,800]]){R(x,y,214,137,9);R(x+10,y+13,194,109,7);for(let i=0;i<5;i++){let xx=x+17+i*36;R(xx,y-41-i%2*12,34,112+i%2*12,[23,25,26,27,28][i]);C(xx+17,y-19-i%2*12,12,20);C(xx+17,y-19-i%2*12,5,3);}R(x,y+39,214,88,10);for(let i=0;i<4;i++)R(x+7,y+47+i*18,200,7,8);}
+ // Two lush cannabis botanical planters; leaves are illustrative only.
+ for(const [x,y] of [[55,1030],[841,1030]]){for(let i=0;i<3;i++){let xx=x+(i-1)*22,yy=y-115-(i%2)*45;P(`M${x-4} ${y-32}L${xx-3} ${yy}H${xx+3}L${x+4} ${y-32}Z`,12,x,yy+65);fan(xx,yy,59);}P(`M${x-43} ${y-40}H${x+43}L${x+32} ${y+44}H${x-32}Z`,23,x,y);R(x-48,y-47,96,14,24);for(let j=0;j<3;j++)P(`M${x-29+j*23} ${y-25}l10 0 -5 57h-5Z`,26,x-24+j*23,y+2);}
+ // Center foreground mosaic with large cosmic vinyl emblem and radiating brass stars.
+ E(450,1036,155,104,8);E(450,1036,141,92,7);E(450,1036,122,77,16);E(450,1036,101,64,17);E(450,1036,78,50,3);E(450,1036,59,38,4);E(450,1036,39,24,22);E(450,1036,11,7,20);
+ for(let j=0;j<8;j++){let t=j*Math.PI/4;star(450+128*Math.cos(t),1036+83*Math.sin(t),10,20);}
+ return a;
+}
+cartoonBuilders['cosmic-record-shop']=cosmicRecordShop;
 const escape=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const cache={};
 function get(id){if(!defs[id])return null;if(cache[id])return cache[id];const regions=(cartoonBuilders[id]||(id==='garden'?garden:butterfly))();const used=[...new Set(regions.map(r=>r.c))].sort((a,b)=>a-b);const palette=used.map(i=>defs[id].palette[i]);const mapped=regions.map((r,i)=>({...r,c:used.indexOf(r.c),id:i}));return cache[id]={...defs[id],id,width:W,height:H,palette,regions:mapped}}
