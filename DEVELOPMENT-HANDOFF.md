@@ -112,3 +112,8 @@ Five new generated flat-color cartoon illustrations have been prepared locally a
 - Approved 1–3 from the mixed-aesthetic previews: Sunrise Streetcar (modern cel-animation), New Year's Bakery (clay-look animals), Midnight Fashion Walk (luxury editorial). Retain the approved covers; 42 colors each, with 2,400, 2,400 and 2,265 defined source regions respectively. Total expected 107 (69 general, 38 adult); 12 New Year's pictures.
 - Owner requested revisions rather than upload for After-Midnight Bowling and New Year's Wish Tree: emphasize actual New Year's countdown elements on both, and crisp clarity for Wish Tree. Show revisions before registering. No other earlier previews are approved.
 - Reusable offline region compilation script now in scripts/prepare-holiday-art.py; does not affect site runtime. Uses Pillow, NumPy, SciPy and contourpy. Existing artwork and progress IDs unchanged.
+
+## New Year's set two complete and priorities
+- Owner approved revised New Year's Eve Bowling and Midnight Wish Tree (2027 designs). 14 New Year's pages, 109 expected total, 71 general and 38 adult. Both use the same premium general access as the collection. Each has 42 colors and 2400 source regions. Device tests pending.
+- Finish the third seven-picture New Year's set, Valentine's Day and outstanding prior category work including 420 representation and horror review before starting any destination artwork. Preview new designs for owner review first.
+- Owner defers new destinations until just before app finalization. New York first, then Thailand, Japan, personalized Caribbean island artwork including Jamaica, and England. Standalone destination themes can be independent of New Year's.
