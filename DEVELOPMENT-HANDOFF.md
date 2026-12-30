@@ -117,3 +117,7 @@ Five new generated flat-color cartoon illustrations have been prepared locally a
 - Owner approved revised New Year's Eve Bowling and Midnight Wish Tree (2027 designs). 14 New Year's pages, 109 expected total, 71 general and 38 adult. Both use the same premium general access as the collection. Each has 42 colors and 2400 source regions. Device tests pending.
 - Finish the third seven-picture New Year's set, Valentine's Day and outstanding prior category work including 420 representation and horror review before starting any destination artwork. Preview new designs for owner review first.
 - Owner defers new destinations until just before app finalization. New York first, then Thailand, Japan, personalized Caribbean island artwork including Jamaica, and England. Standalone destination themes can be independent of New Year's.
+
+## New Year's third set, five approved
+- Publish #1 Midnight Photo Booth, #2 The Last Page (retain December 31 raven), #3 The Year Breaks Open, #5 Midnight in Orbit, #6 Twelve Wishes. 19 New Year's pictures, 114 expected overall, 76 general and 38 adult.
+- Leave #4 and #7 unpublished pending review. Owner requested the Grinch himself for #4 and a different aesthetic for the disco-ball phoenix in #7. Verify commercial permissions before using any recognizable third-party character. Destination work remains deferred.
