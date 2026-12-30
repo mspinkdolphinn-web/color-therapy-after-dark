@@ -133,3 +133,4 @@ Five new generated flat-color cartoon illustrations have been prepared locally a
 - Five approved premium designs on Home and in Collections. Midnight Manicure is the cover. 137 expected overall (99 general, 38 adult). Preview future batches seven at a time and wait for selection before publishing.
 - Horror batch 2 approved in full. Added Dead Air, The Crooked Feast, Under the Bed, The Uninvited Guest, Night Shift, The Mirror Lies, and The Angler. Horror now has 12 pages, 144 expected overall. Keep batch 3 for review.
 - Horror batch 3 approved and added in full. 19 Horror pages, 151 expected overall. Batch 4 awaits approval.
+- Horror batch 4 fully approved. 26 Horror pages, 158 expected overall. Final batches 5 and 6 await review, numbered 1–14.
