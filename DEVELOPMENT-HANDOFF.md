@@ -134,3 +134,4 @@ Five new generated flat-color cartoon illustrations have been prepared locally a
 - Horror batch 2 approved in full. Added Dead Air, The Crooked Feast, Under the Bed, The Uninvited Guest, Night Shift, The Mirror Lies, and The Angler. Horror now has 12 pages, 144 expected overall. Keep batch 3 for review.
 - Horror batch 3 approved and added in full. 19 Horror pages, 151 expected overall. Batch 4 awaits approval.
 - Horror batch 4 fully approved. 26 Horror pages, 158 expected overall. Final batches 5 and 6 await review, numbered 1–14.
+- Final Horror batches 5 and 6 approved in full. Added 6 Easy, 6 Medium and 2 Advanced. 40 Horror, 172 expected overall. For future sets mix difficulty by selecting larger touch areas and fewer pieces on easier pages, preserving the original cover and 30+ colors. Keep existing page IDs and saved progress.
