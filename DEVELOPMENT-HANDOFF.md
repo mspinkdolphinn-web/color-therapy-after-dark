@@ -127,3 +127,4 @@ Five new generated flat-color cartoon illustrations have been prepared locally a
 - #3 Two Tickets to Love and #7 Duet in the Rain appeared later. Keep the preview numbers for review with #8–14 from the original list.
 - Added both couples #3 and #7, and #8 Cupid’s Hotline. 8 Valentine pictures, 122 expected total. Exclude #14 Self-Love Sunday. Other original-list designs remain previews.
 - Owner approved all five numbered previews #9–13, including the revised Galentine’s Slumber Party (016f22fb). Added all five to general premium. Valentine's Day now has 13 pictures, 127 expected overall (89 general, 38 adult). #14 remains excluded.
+- Added five approved styles from the next batch (Cherry Bomb, Love Grows Here, The Last Slice, Moonlit Serenade, Sugar Rush). 18 Valentine pictures, 132 expected overall (94 general, 38 adult).
