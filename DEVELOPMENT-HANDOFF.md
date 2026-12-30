@@ -121,3 +121,7 @@ Five new generated flat-color cartoon illustrations have been prepared locally a
 ## New Year's third set, five approved
 - Publish #1 Midnight Photo Booth, #2 The Last Page (retain December 31 raven), #3 The Year Breaks Open, #5 Midnight in Orbit, #6 Twelve Wishes. 19 New Year's pictures, 114 expected overall, 76 general and 38 adult.
 - Leave #4 and #7 unpublished pending review. Owner requested the Grinch himself for #4 and a different aesthetic for the disco-ball phoenix in #7. Verify commercial permissions before using any recognizable third-party character. Destination work remains deferred.
+
+## Valentine's Day
+- First five shown and approved were #1 The Locket Below, #2 The Heart Heist, #4 Love.exe, #5 The Rose Wrangler, #6 The Matchmaker’s Gambit. Added premium general category on Home and in Collections. Expected 119 overall (81 general, 38 adult).
+- #3 Two Tickets to Love and #7 Duet in the Rain appeared later. Keep the preview numbers for review with #8–14 from the original list.
