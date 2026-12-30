@@ -136,3 +136,4 @@ Five new generated flat-color cartoon illustrations have been prepared locally a
 - Horror batch 4 fully approved. 26 Horror pages, 158 expected overall. Final batches 5 and 6 await review, numbered 1–14.
 - Final Horror batches 5 and 6 approved in full. Added 6 Easy, 6 Medium and 2 Advanced. 40 Horror, 172 expected overall. For future sets mix difficulty by selecting larger touch areas and fewer pieces on easier pages, preserving the original cover and 30+ colors. Keep existing page IDs and saved progress.
 - 420 After Dark batches 1 and 2 approved. 14 added (6 Easy, 4 Medium, 4 Advanced), 52 adult and 186 expected overall. Access requires age confirmation and VIP preview. Batches 3–4 await review.
+- 420 After Dark batches 3 and 4 approved including the corrected Moonwalk (4ba8f5ec). 66 adult and 200 expected overall. Move on to Bloom & Butterfly for review.
