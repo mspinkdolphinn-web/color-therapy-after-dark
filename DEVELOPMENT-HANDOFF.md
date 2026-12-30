@@ -107,3 +107,8 @@ Five new generated flat-color cartoon illustrations have been prepared locally a
 - Previous seven-artwork release successfully published with 102 entries. Live gallery and Golden Rooftop Countdown studio validated: 2,351 actual selectable pieces, 42 colors, zoom, hint, color fill, undo, finished-art preview. Remaining individual device tests pending.
 - Owner approved only First Day Train Journey and Midnight Radio Countdown from the second preview set, and requested genuinely different graphics instead of repeating the vintage comic character face/style. Registered both as general premium entries; 9 New Year's pictures; expected total 104 (66 general, 38 adult). Both 42 colors, 2,400 defined source regions.
 - The next five previews must vary composition, artistic medium, outline treatment, proportions, character faces, and settings. Do not upload other previews until the owner approves them.
+
+## Three further owner-approved New Year's pictures
+- Approved 1–3 from the mixed-aesthetic previews: Sunrise Streetcar (modern cel-animation), New Year's Bakery (clay-look animals), Midnight Fashion Walk (luxury editorial). Retain the approved covers; 42 colors each, with 2,400, 2,400 and 2,265 defined source regions respectively. Total expected 107 (69 general, 38 adult); 12 New Year's pictures.
+- Owner requested revisions rather than upload for After-Midnight Bowling and New Year's Wish Tree: emphasize actual New Year's countdown elements on both, and crisp clarity for Wish Tree. Show revisions before registering. No other earlier previews are approved.
+- Reusable offline region compilation script now in scripts/prepare-holiday-art.py; does not affect site runtime. Uses Pillow, NumPy, SciPy and contourpy. Existing artwork and progress IDs unchanged.
