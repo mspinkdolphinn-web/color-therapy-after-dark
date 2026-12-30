@@ -126,3 +126,4 @@ Five new generated flat-color cartoon illustrations have been prepared locally a
 - First five shown and approved were #1 The Locket Below, #2 The Heart Heist, #4 Love.exe, #5 The Rose Wrangler, #6 The Matchmaker’s Gambit. Added premium general category on Home and in Collections. Expected 119 overall (81 general, 38 adult).
 - #3 Two Tickets to Love and #7 Duet in the Rain appeared later. Keep the preview numbers for review with #8–14 from the original list.
 - Added both couples #3 and #7, and #8 Cupid’s Hotline. 8 Valentine pictures, 122 expected total. Exclude #14 Self-Love Sunday. Other original-list designs remain previews.
+- Owner approved all five numbered previews #9–13, including the revised Galentine’s Slumber Party (016f22fb). Added all five to general premium. Valentine's Day now has 13 pictures, 127 expected overall (89 general, 38 adult). #14 remains excluded.
