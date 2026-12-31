@@ -137,3 +137,12 @@ Five new generated flat-color cartoon illustrations have been prepared locally a
 - Final Horror batches 5 and 6 approved in full. Added 6 Easy, 6 Medium and 2 Advanced. 40 Horror, 172 expected overall. For future sets mix difficulty by selecting larger touch areas and fewer pieces on easier pages, preserving the original cover and 30+ colors. Keep existing page IDs and saved progress.
 - 420 After Dark batches 1 and 2 approved. 14 added (6 Easy, 4 Medium, 4 Advanced), 52 adult and 186 expected overall. Access requires age confirmation and VIP preview. Batches 3–4 await review.
 - 420 After Dark batches 3 and 4 approved including the corrected Moonwalk (4ba8f5ec). 66 adult and 200 expected overall. Move on to Bloom & Butterfly for review.
+
+## Artwork review and testing defaults for all future batches
+
+The owner wants these defaults kept across categories and sessions. Follow newer owner instructions when provided. These replace the older seven-picture batch convention.
+
+- Present every picture individually numbered in groups of ten, including revisions. Vary the drawing technique, texture, subjects and composition within each batch. Include some cartoons. Avoid stained glass and repeated artwork. Preserve approved originals.
+- Plan four Easy, four Medium and two Advanced per ten. Aim for 200, 470 and 850 pieces respectively. Verify at least 30 usable colors and 100 selectable pieces per page. Track difficulty by category.
+- Before review, stage each page away from the live catalog. Check for duplicates, clipped edges, adjacent artwork, missing assets, IDs, region paths, color indices, compressed data decoding and rendering. Exercise wrong-color and duplicate taps, correct coloring, undo, saving, restoring and completion. Check zoom, touch targets, responsiveness and mobile performance where possible. Report untested checks separately. Fix problems and retest.
+- Show all previews and check results before publishing. Wait for explicit approval. Keep unapproved artwork out of GitHub and the live app. Preserve existing IDs, progress and access settings. After approval verify the published files and catalog counts and distinguish repository checks from live device tests.
